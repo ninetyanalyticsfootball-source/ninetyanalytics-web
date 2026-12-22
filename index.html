@@ -4,473 +4,236 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ninety Analytics · Informes de rendimiento para agentes de futbolistas</title>
-<meta name="description" content="Informes de rendimiento de futbolistas con datos y vídeo para agentes y agencias de representación. Primer informe gratis.">
+<meta name="description" content="Informes de rendimiento de futbolistas con datos y vídeo para agentes y agencias de representación. Comparativa con su liga, encaje táctico y clips.">
 <meta property="og:title" content="Ninety Analytics · Informes de rendimiento para agentes de futbolistas">
-<meta property="og:description" content="Informes de rendimiento con datos para presentar a tus jugadores a los clubes. Primer informe gratis.">
+<meta property="og:description" content="Informes de rendimiento de futbolistas con datos y vídeo para agentes y agencias de representación. Comparativa con su liga, encaje táctico y clips.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ninetyanalytics.com/">
-<meta name="theme-color" content="#06100c">
-<script>document.documentElement.classList.add('js')</script>
+<meta property="og:image" content="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=70&auto=format&fit=crop">
+<meta name="theme-color" content="#0e3b2a">
 <link rel="canonical" href="https://ninetyanalytics.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23ffd83d%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2230%22 text-anchor=%22middle%22 fill=%22%2306100c%22%3E90%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#06100c;--bg2:#0a1712;--card:#0e1d17;--card2:#12251d;
-  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
-  --ink:#eef5f1;--mut:#93a69d;--dim:#62766c;
-  --y:#ffd83d;--g:#2bd17e;--g2:#1a9e5c;
-  --r:18px;--max:1200px;
-}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.025em;line-height:1.05;margin:0}
-h1{font-size:clamp(40px,5vw,64px);font-weight:800}
-h2{font-size:clamp(30px,4.2vw,50px);font-weight:700}
-h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
-p{margin:0}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(18px,4vw,32px)}
-section{padding:clamp(72px,10vw,128px) 0;position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 12.5px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--y);margin-bottom:18px}
-.eyebrow::before{content:"";width:18px;height:1.5px;background:var(--y)}
-.sub{color:var(--mut);font-size:clamp(16px,1.6vw,18.5px);max-width:60ch;margin-top:18px}
-.head{max-width:760px;margin-bottom:clamp(36px,5vw,56px)}
-.mono{font-family:"JetBrains Mono",monospace}
-:focus-visible{outline:2px solid var(--y);outline-offset:3px;border-radius:6px}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;font:600 15.5px Inter,sans-serif;border:0;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
-.btn-y{background:var(--y);color:#1d1700;box-shadow:0 8px 30px -8px rgba(255,216,61,.5)}
-.btn-y:hover{transform:translateY(-2px);box-shadow:0 14px 36px -8px rgba(255,216,61,.6)}
-.btn-o{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line2)}
-.btn-o:hover{background:rgba(255,255,255,.08)}
-.btn svg{width:16px;height:16px}
-
-/* nav */
-nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.on{background:rgba(6,16,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font:700 19px "Inter Tight",sans-serif;letter-spacing:-.02em}
-.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--y);color:#06100c;font:800 15px "Inter Tight",sans-serif}
-.logo span{color:var(--mut);font-weight:500}
-.nl{display:flex;gap:28px;margin-left:auto;font-size:14.5px;color:var(--mut)}
-.nl a:hover{color:var(--ink)}
-nav .btn{height:42px;padding:0 18px;font-size:14.5px}
-@media(max-width:880px){.nl{display:none}nav .btn{margin-left:auto}}
-@media(max-width:420px){.logo span{display:none}}
-
-/* hero */
-.hero{padding:150px 0 90px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(60% 50% at 75% 30%,rgba(43,209,126,.18),transparent 70%),
-  radial-gradient(40% 40% at 15% 10%,rgba(255,216,61,.08),transparent 70%);pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(70% 60% at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(70% 60% at 50% 30%,#000 30%,transparent 80%);pointer-events:none;opacity:.6}
-.hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,5vw,72px);align-items:center;position:relative;z-index:1}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:1px solid var(--line2);border-radius:99px;background:rgba(255,255,255,.03);font-size:13.5px;color:var(--mut);margin-bottom:26px}
-.pill em{font-style:normal;background:rgba(43,209,126,.15);color:var(--g);border-radius:99px;padding:3px 10px;font-weight:600;font-size:12.5px}
-h1 .hl{background:linear-gradient(100deg,var(--y),#fff2a8 60%,var(--y));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .sub{margin-top:24px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:36px;font-size:14px;color:var(--mut)}
-.trust span{display:flex;align-items:center;gap:8px}
-.trust svg{width:16px;height:16px;color:var(--g);flex:none}
-@media(max-width:960px){.hg{grid-template-columns:minmax(0,1fr)}.hero{padding-top:130px}}
-
-/* report mockup */
-.mock{position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:22px;padding:22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.02) inset}
-.mock-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.mock-top h3{font-size:20px}
-.mock-top p{color:var(--mut);font-size:13px;margin-top:3px}
-.tag{font:500 11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;padding:5px 9px;border-radius:7px;background:rgba(255,216,61,.12);color:var(--y);white-space:nowrap}
-.mock-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;padding-top:16px;align-items:center}
-.radar{width:100%;height:auto;display:block}
-.radar text{font:500 16px Inter,sans-serif;fill:var(--mut)}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kpi{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:12px}
-.kpi b{display:block;font:600 22px "Inter Tight",sans-serif;letter-spacing:-.02em}
-.kpi small{color:var(--mut);font-size:12px}
-.bars{grid-column:1/-1;display:grid;gap:9px;padding-top:6px}
-.bar{display:grid;grid-template-columns:118px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:12.5px;color:var(--mut)}
-.bar i{height:7px;border-radius:9px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
-.bar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:9px;background:linear-gradient(90deg,var(--g2),var(--g));transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both .3s}
-.bar.lo i::after{background:linear-gradient(90deg,#8a6d00,var(--y))}
-.bar span:last-child{font:500 12px "JetBrains Mono",monospace;color:var(--ink);text-align:right}
-@keyframes grow{from{transform:scaleX(0)}}
-.mock-foot{margin-top:16px;padding:12px 190px 4px 0;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.float{position:absolute;right:22px;bottom:-30px;background:var(--y);color:#1d1700;border-radius:14px;padding:12px 16px;font-size:13px;font-weight:600;box-shadow:0 20px 40px -12px rgba(0,0,0,.6);display:flex;gap:10px;align-items:center;animation:bob 5s ease-in-out infinite}
-.float b{font:800 22px "Inter Tight",sans-serif}
-@keyframes bob{50%{transform:translateY(-8px)}}
-@media(max-width:560px){.mock-body{grid-template-columns:minmax(0,1fr)}.float{display:none}.mock-foot{padding-right:0}.bar{grid-template-columns:100px minmax(0,1fr) 30px}}
-
-/* stats strip */
-.strip{border-block:1px solid var(--line);background:var(--bg2);padding:0}
-.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.st{padding:34px 24px;border-left:1px solid var(--line)}
-.st:first-child{border-left:0;padding-left:0}
-.st b{display:block;font:700 clamp(30px,3.4vw,42px) "Inter Tight",sans-serif;letter-spacing:-.03em}
-.st b em{font-style:normal;color:var(--y)}
-.st p{color:var(--mut);font-size:14.5px;margin-top:4px}
-@media(max-width:820px){.strip .wrap{grid-template-columns:1fr 1fr}.st{border-left:0;padding-left:0;border-top:1px solid var(--line)}.st:nth-child(-n+2){border-top:0}.st:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}}
-
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
-.card:hover{border-color:var(--line2);transform:translateY(-3px)}
-.card .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:rgba(43,209,126,.12);color:var(--g);margin-bottom:20px}
-.card .ic svg{width:21px;height:21px}
-.card p{color:var(--mut);margin-top:10px;font-size:15px}
-.c3{grid-column:span 3}.c2{grid-column:span 2}.c4{grid-column:span 4}
-.card.big{background:linear-gradient(135deg,#123526,var(--card) 60%)}
-.mini-pitch{margin-top:22px;width:100%;height:auto;display:block}
-@media(max-width:900px){.c3,.c2,.c4{grid-column:span 6}}
-
-/* sample */
-.sample{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
-.paper{background:#f7faf8;color:#0c1f17;border-radius:16px;padding:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);transform:rotate(-1.5deg);transition:transform .4s}
-.paper:hover{transform:rotate(0)}
-.paper .ph{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0c1f17;padding-bottom:12px;margin-bottom:14px}
-.paper .ph .logo{font-size:14px}.paper .ph .logo b{width:24px;height:24px;font-size:11px;border-radius:6px}
-.paper .ph small{font:500 10.5px "JetBrains Mono",monospace;color:#506259}
-.paper h3{font-size:24px}
-.paper .meta{color:#506259;font-size:13px;margin:4px 0 16px}
-.paper .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
-.paper .row div{background:#e8f0ec;border-radius:9px;padding:10px}
-.paper .row b{display:block;font:700 19px "Inter Tight"}
-.paper .row small{font-size:11px;color:#506259}
-.paper .ln{height:8px;border-radius:5px;background:#dfe8e3;margin-bottom:8px}
-.ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
-.ul li{display:flex;gap:12px;color:var(--mut)}
-.ul li b{color:var(--ink);font-weight:600}
-.ul svg{width:20px;height:20px;color:var(--g);flex:none;margin-top:2px}
-@media(max-width:900px){.sample{grid-template-columns:minmax(0,1fr)}.paper{transform:none}}
-@media(max-width:460px){.paper .row{grid-template-columns:1fr 1fr}}
-
-/* process */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
-.step{border-top:1px solid var(--line2);padding-top:24px;position:relative}
-.step::before{content:"";position:absolute;top:-1px;left:0;width:48px;height:2px;background:var(--y)}
-.step .d{font:500 12.5px "JetBrains Mono",monospace;color:var(--y);letter-spacing:.06em}
-.step h3{margin:12px 0 8px}
-.step p{color:var(--mut);font-size:15px}
-@media(max-width:900px){.steps{grid-template-columns:1fr 1fr;row-gap:36px}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
-
-/* pricing */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column}
-.plan.hot{background:linear-gradient(180deg,#163d2c,var(--card) 70%);border-color:rgba(43,209,126,.45);box-shadow:0 30px 60px -30px rgba(43,209,126,.35)}
-.plan .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.plan .badge{font:600 11.5px Inter;background:var(--g);color:#04140c;border-radius:99px;padding:4px 10px}
-.price{font:700 50px/1 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:22px 0 4px}
-.price small{font:500 15px Inter;color:var(--mut);letter-spacing:0}
-.plan .desc{color:var(--mut);font-size:14.5px;min-height:46px}
-.plan ul{list-style:none;padding:22px 0 0;margin:22px 0 28px;border-top:1px solid var(--line);display:grid;gap:12px;flex:1}
-.plan li{display:flex;gap:10px;font-size:15px}
-.plan li svg{width:18px;height:18px;color:var(--g);flex:none;margin-top:3px}
-.plan .btn{width:100%}
-.note{color:var(--dim);font-size:13.5px;margin-top:20px;text-align:center}
-@media(max-width:960px){.plans{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}}
-
-/* faq */
-.faqg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,80px)}
-details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:22px 0;font:600 17.5px "Inter Tight",sans-serif;display:flex;justify-content:space-between;gap:20px;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:400 24px Inter;color:var(--mut);transition:transform .25s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mut);padding:0 0 22px;max-width:62ch}
-@media(max-width:860px){.faqg{grid-template-columns:minmax(0,1fr)}}
-
-/* contact */
-.cbox{background:linear-gradient(135deg,#123526,#0b1a13 55%);border:1px solid var(--line2);border-radius:28px;padding:clamp(28px,5vw,60px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,64px);position:relative;overflow:hidden}
-.cbox::before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-160px;background:radial-gradient(closest-side,rgba(255,216,61,.16),transparent);pointer-events:none}
-.mail{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:12px 16px;border:1px solid var(--line2);border-radius:12px;background:rgba(0,0,0,.2);font-size:15px;word-break:break-all}
-.mail svg{width:18px;height:18px;color:var(--y);flex:none}
-form{display:grid;gap:14px;position:relative}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{display:block;font-size:13.5px;font-weight:500;color:var(--mut);margin-bottom:7px}
-input,select,textarea{width:100%;font:15.5px Inter,sans-serif;color:var(--ink);background:rgba(0,0,0,.28);border:1px solid var(--line2);border-radius:11px;padding:12px 14px;min-height:48px;transition:border-color .2s,background .2s}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g);background:rgba(0,0,0,.4)}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2393a69d' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
-select option{background:#0e1d17}
-input::placeholder,textarea::placeholder{color:var(--dim)}
-form .btn{margin-top:6px}
-#sent{display:none;border:1px solid rgba(43,209,126,.4);background:rgba(43,209,126,.08);padding:14px 16px;border-radius:12px;font-size:14.5px}
-@media(max-width:860px){.cbox{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
-
-/* footer */
-footer{border-top:1px solid var(--line);padding:48px 0 40px;color:var(--mut);font-size:14px}
-.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
-.fg h4{font:600 13px Inter;color:var(--ink);margin:0 0 14px;text-transform:uppercase;letter-spacing:.08em}
-.fg a{display:block;margin-bottom:9px}.fg a.logo{display:flex;margin:0}.fg a:hover{color:var(--ink)}
-.fg p{margin-top:14px;max-width:36ch}
-.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);margin-top:40px;padding-top:24px;font-size:13px;color:var(--dim)}
-@media(max-width:700px){.fg{grid-template-columns:minmax(0,1fr)}}
-
-/* reveal */
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%230e3b2a%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2228%22 text-anchor=%22middle%22 fill=%22%23f2c230%22%3E90%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="ck" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="ar" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-</svg>
-
-<nav id="nav"><div class="wrap">
-  <a class="logo" href="#top" aria-label="Ninety Analytics, inicio"><b>90</b>Ninety <span>Analytics</span></a>
-  <div class="nl"><a href="#informe">El informe</a><a href="#muestra">Ejemplo</a><a href="#proceso">Proceso</a><a href="#precios">Precios</a><a href="#faq">FAQ</a></div>
-  <a class="btn btn-y" href="#contacto">Primer informe gratis</a>
-</div></nav>
-
-<header class="hero" id="top"><div class="wrap hg">
-  <div>
-    <div class="pill"><em>Nuevo</em> Informes de jugador para agentes y agencias</div>
-    <h1>Presenta a tus jugadores con <span class="hl">datos que convencen</span> a los clubes.</h1>
-    <p class="sub">Convertimos el rendimiento de tu jugador en un informe profesional: comparativa con su liga, fortalezas, encaje táctico y clips. Listo para enviar a un director deportivo.</p>
-    <div class="cta">
-      <a class="btn btn-y" href="#contacto">Pide tu primer informe gratis <svg><use href="#ar"/></svg></a>
-      <a class="btn btn-o" href="/informe/">Ver informe de ejemplo</a>
-    </div>
-    <div class="trust">
-      <span><svg><use href="#ck"/></svg>Entrega en 5 días laborables</span>
-      <span><svg><use href="#ck"/></svg>Fuentes de datos citadas</span>
-      <span><svg><use href="#ck"/></svg>Confidencial</span>
-    </div>
-  </div>
-
-  <div class="rv" style="position:relative">
-    <div class="mock" role="img" aria-label="Vista previa del informe de muestra de Isi Palazón con su radar de percentiles">
-      <div class="mock-top">
-        <div><h3>Isi Palazón</h3><p>Rayo Vallecano · Mediapunta / extremo · 31 años</p></div>
-        <span class="tag">LaLiga 26/27</span>
-      </div>
-      <div class="mock-body">
-        <svg class="radar" id="radar" viewBox="-60 15 420 255" aria-hidden="true"></svg>
-        <div class="kpis">
-          <div class="kpi"><b>650'</b><small>Minutos</small></div>
-          <div class="kpi"><b>2</b><small>Asistencias</small></div>
-          <div class="kpi"><b>1,08</b><small>xA</small></div>
-          <div class="kpi"><b>1,49</b><small>xG</small></div>
-        </div>
-        <div class="bars" id="bars"></div>
-      </div>
-      <div class="mock-foot"><span>Percentil frente a mediapuntas y extremos · Fuente: FotMob</span></div>
-    </div>
-    <div class="float"><b>P74</b> en duelos aéreos<br>de su posición</div>
-  </div>
+<div class="topbar"><div class="wrap"><span>Análisis de rendimiento para agentes y agencias de representación</span><span class="hide-s"><a href="mailto:ninetyanalytics.football@gmail.com">ninetyanalytics.football@gmail.com</a></span></div></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/" aria-label="Ninety Analytics, inicio"><span class="mk">90</span><span class="nm">Ninety Analytics<small>Football performance reports</small></span></a>
+  <nav class="menu" id="menu" aria-label="Principal"><a href="/servicios/">Servicios</a><a href="/metodologia/">Metodología</a><a href="/informe/">Informe de muestra</a><a href="/analisis/">Análisis</a><a href="/tarifas/">Tarifas</a></nav>
+  <a class="btn" href="/#contacto">Solicitar informe</a>
+  <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
-
-<div class="strip"><div class="wrap">
-  <div class="st rv"><b>5 <em>días</em></b><p>del encargo a la entrega</p></div>
-  <div class="st rv"><b>1 <em>página</em></b><p>de resumen para el director deportivo</p></div>
-  <div class="st rv"><b>12+</b><p>métricas comparadas con su liga</p></div>
-  <div class="st rv"><b>0 <em>€</em></b><p>por tu primer informe</p></div>
-</div></div>
-
-<section id="informe"><div class="wrap">
-  <div class="head rv">
-    <div class="eyebrow">El informe</div>
-    <h2>Todo lo que un club necesita ver, en un solo documento.</h2>
-    <p class="sub">Los departamentos deportivos deciden con datos. Un vídeo de jugadas ya no basta: tu jugador tiene que llegar hablando su idioma.</p>
-  </div>
-  <div class="bento">
-    <div class="card big c4 rv">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></div>
-      <h3>Comparativa con su liga</h3>
-      <p>Sus números clave por 90 minutos frente a los jugadores de su misma posición, en percentiles fáciles de entender para cualquier director deportivo.</p>
-      <svg class="mini-pitch" viewBox="0 0 600 90" aria-hidden="true" id="dist"></svg>
+<main>
+<div class="hero">
+  <div class="txt">
+    <div class="kicker">Informes de rendimiento · <b>Fútbol profesional y semiprofesional</b></div>
+    <h1>El informe que abre la conversación con <em>el director deportivo.</em></h1>
+    <p class="lede">Analizamos a tus jugadores con datos de competición y vídeo, y lo convertimos en un documento claro que un club puede leer en dos minutos y comprobar en diez.</p>
+    <div class="ctas">
+      <a class="btn" href="#contacto">Solicitar un informe <span class="ar">→</span></a>
+      <a class="btn line" href="/informe/">Ver informe de muestra</a>
     </div>
-    <div class="card c2 rv">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
-      <h3>Resumen en una página</h3>
-      <p>Quién es, qué le hace diferente y para qué club es. Lo que se lee en dos minutos.</p>
-    </div>
-    <div class="card c2 rv">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="M12 5v14M2 9h3v6H2m20-6h-3v6h3"/><circle cx="12" cy="12" r="2.5"/></svg></div>
-      <h3>Mapa de juego</h3>
-      <p>Dónde participa en el campo y cómo llega a zonas de peligro.</p>
-    </div>
-    <div class="card c2 rv">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div>
-      <h3>Fortalezas y puntos a mejorar</h3>
-      <p>Honesto y argumentado. Los clubes se fían más de un informe que no lo vende todo.</p>
-    </div>
-    <div class="card c2 rv">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="13" r="2"/><circle cx="12" cy="20" r="1.6"/><path d="M7.5 7.5 10.5 11.5M16.5 7.5l-3 4M12 15v3"/></svg></div>
-      <h3>Encaje táctico</h3>
-      <p>En qué sistemas y estilos rendiría mejor, para que sepas a qué clubes llamar.</p>
-    </div>
-    <div class="card c3 rv">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></div>
-      <h3>Acciones en vídeo</h3>
-      <p>Las jugadas que demuestran cada conclusión, recortadas y listas para enviar junto al informe.</p>
-    </div>
-    <div class="card c3 rv">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
-      <h3>Metodología transparente</h3>
-      <p>Cada número cita su fuente y explica cómo se ha calculado. Sin cajas negras.</p>
+    <div class="facts">
+      <div><b>5 días</b><span>plazo de entrega habitual</span></div>
+      <div><b>12 métricas</b><span>por 90 minutos, por posición</span></div>
+      <div><b>PDF + web</b><span>listo para enviar a clubes</span></div>
     </div>
   </div>
-</div></section>
-
-<section id="muestra" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap sample">
-  <div class="rv">
-    <a class="paper" href="/informe/" style="display:block" aria-label="Abrir el informe de muestra">
-      <div class="ph"><span class="logo"><b>90</b>Ninety Analytics</span><small>REF. NA-001</small></div>
-      <h3>Isi Palazón</h3>
-      <div class="meta">Rayo Vallecano · LaLiga 2026/27 · Contrato hasta 2028</div>
-      <div class="row">
-        <div><b>12</b><small>Partidos</small></div>
-        <div><b>8</b><small>Titular</small></div>
-        <div><b>2</b><small>Asistencias</small></div>
-        <div><b>1,08</b><small>xA</small></div>
+  <figure class="pic">
+    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1400&q=70&auto=format&fit=crop" alt="Jugador conduciendo el balón sobre el césped" width="1400" height="820" fetchpriority="high">
+    <div class="sheet" aria-hidden="true">
+      <div class="hd"><span>Ninety Analytics</span><span>NA-001</span></div>
+      <div class="bd">
+        <div class="who">Isi Palazón</div>
+        <div class="sub">Rayo Vallecano · LaLiga 2026/27 · 650 min</div>
+        <div class="pct" style="--v:74%"><span>Duelos aéreos</span><i></i><b>74</b></div>
+        <div class="pct" style="--v:70%"><span>Acciones def.</span><i></i><b>70</b></div>
+        <div class="pct" style="--v:68%"><span>Ocasiones creadas</span><i></i><b>68</b></div>
+        <div class="pct" style="--v:52%"><span>Toques</span><i></i><b>52</b></div>
+        <div class="pct lo" style="--v:24%"><span>Goles</span><i></i><b>24</b></div>
       </div>
-      <div class="ln" style="width:92%"></div><div class="ln" style="width:78%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:60%;margin-bottom:0"></div>
-    </a>
-  </div>
-  <div class="rv">
-    <div class="eyebrow">Informe de muestra</div>
-    <h2>Míralo antes de pedirlo.</h2>
-    <p class="sub">Un informe completo con datos reales de un jugador de LaLiga. Así es lo que recibirás de cada uno de tus jugadores.</p>
-    <ul class="ul">
-      <li><svg><use href="#ck"/></svg><span><b>Percentiles por posición</b> en 12 métricas por 90 minutos</span></li>
-      <li><svg><use href="#ck"/></svg><span><b>Fortalezas, debilidades y encaje</b> explicados en lenguaje de club</span></li>
-      <li><svg><use href="#ck"/></svg><span><b>En web y en PDF</b>, para enviar por email o WhatsApp</span></li>
-    </ul>
-    <div class="cta"><a class="btn btn-y" href="/informe/">Abrir el informe <svg><use href="#ar"/></svg></a><a class="btn btn-o" href="/informe/Ninety_Analytics_informe_muestra.pdf">Descargar PDF</a></div>
-  </div>
-</div></section>
-
-<section id="proceso"><div class="wrap">
-  <div class="head rv">
-    <div class="eyebrow">Proceso</div>
-    <h2>De tu mensaje al informe en cinco días.</h2>
-  </div>
-  <div class="steps">
-    <div class="step rv"><div class="d">DÍA 1</div><h3>Nos cuentas el jugador</h3><p>Nombre, liga y a qué tipo de club quieres presentarlo. Si no hay datos públicos, nos pasas sus partidos.</p></div>
-    <div class="step rv"><div class="d">DÍAS 2–3</div><h3>Análisis</h3><p>Datos de la competición y revisión de vídeo, acción por acción.</p></div>
-    <div class="step rv"><div class="d">DÍA 4</div><h3>Informe y clips</h3><p>Redactamos las conclusiones y recortamos las jugadas que las demuestran.</p></div>
-    <div class="step rv"><div class="d">DÍA 5</div><h3>Entrega</h3><p>Lo recibes en PDF y enlace web, con una ronda de cambios incluida.</p></div>
-  </div>
-</div></section>
-
-<section id="precios" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
-  <div class="head rv" style="text-align:center;margin-inline:auto">
-    <div class="eyebrow">Precios</div>
-    <h2>Simple y sin permanencia.</h2>
-    <p class="sub" style="margin-inline:auto">El primer informe es gratis para agentes nuevos. Pruébalo con uno de tus jugadores antes de pagar nada.</p>
-  </div>
-  <div class="plans">
-    <div class="plan rv">
-      <div class="top"><h3>Informe de jugador</h3></div>
-      <div class="price">250 € <small>/ informe</small></div>
-      <p class="desc">Para presentar a un jugador concreto en un fichaje o una renovación.</p>
-      <ul><li><svg><use href="#ck"/></svg>Informe completo en PDF y web</li><li><svg><use href="#ck"/></svg>Acciones destacadas en vídeo</li><li><svg><use href="#ck"/></svg>Una ronda de cambios</li></ul>
-      <a class="btn btn-o" href="#contacto">Empezar</a>
     </div>
-    <div class="plan hot rv">
-      <div class="top"><h3>Agencia</h3><span class="badge">Más elegido</span></div>
-      <div class="price">690 € <small>/ mes</small></div>
-      <p class="desc">Para agencias que mueven varios jugadores por temporada.</p>
-      <ul><li><svg><use href="#ck"/></svg>Hasta 4 informes al mes</li><li><svg><use href="#ck"/></svg>Actualización de informes cada 3 meses</li><li><svg><use href="#ck"/></svg>Comparativas por posición</li><li><svg><use href="#ck"/></svg>Atención directa por WhatsApp</li></ul>
-      <a class="btn btn-y" href="#contacto">Empezar</a>
+  </figure>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Qué hacemos</div><h2>Un análisis independiente de cada jugador, pensado para negociar.</h2></div>
+      <p class="lede">Los departamentos deportivos trabajan con datos. Cuando un agente llega con el rendimiento de su jugador bien explicado, la conversación empieza en otro punto.</p>
     </div>
-    <div class="plan rv">
-      <div class="top"><h3>Mercado de fichajes</h3></div>
-      <div class="price">A medida</div>
-      <p class="desc">Para ventanas de mercado con plazos cortos y toda la cartera.</p>
-      <ul><li><svg><use href="#ck"/></svg>Informes urgentes en 48 horas</li><li><svg><use href="#ck"/></svg>Búsqueda de clubes donde encaja</li><li><svg><use href="#ck"/></svg>Paquetes para toda la cartera</li></ul>
-      <a class="btn btn-o" href="#contacto">Hablemos</a>
+    <div class="cols3">
+      <div><span class="n">01</span><h3>Informe de jugador</h3><p>Comparativa con los jugadores de su posición en la misma liga, fortalezas, aspectos a mejorar y encaje táctico. Con las jugadas que lo demuestran.</p></div>
+      <div><span class="n">02</span><h3>Seguimiento de cartera</h3><p>Actualizamos los informes de tus jugadores cada trimestre para que siempre tengas a mano una versión al día cuando se abre una ventana.</p></div>
+      <div><span class="n">03</span><h3>Encaje con clubes</h3><p>Cruzamos el perfil del jugador con el estilo de juego de los equipos objetivo para que sepas a quién llamar y con qué argumentos.</p></div>
     </div>
   </div>
-  <p class="note">Precios sin IVA.</p>
-</div></section>
+</section>
 
-<section id="faq"><div class="wrap faqg">
-  <div class="rv">
-    <div class="eyebrow">FAQ</div>
-    <h2>Preguntas frecuentes</h2>
-    <p class="sub">¿Otra duda? Escríbenos y te respondemos en 24 horas.</p>
+<section class="alt">
+  <div class="wrap split">
+    <div>
+      <div class="kicker">Informe de muestra</div>
+      <h2>Así se ve un informe nuestro.</h2>
+      <p class="lede" style="margin-top:20px">Isi Palazón, mediapunta del Rayo Vallecano. Datos de LaLiga 2026/27 comparados con mediapuntas y extremos de la competición.</p>
+      <div class="tablewrap" style="margin-top:28px">
+      <table class="dtable">
+        <caption>Percentil frente a su posición</caption>
+        <thead><tr><th>Métrica</th><th class="num">Percentil</th></tr></thead>
+        <tbody>
+          <tr><td>Duelos aéreos ganados</td><td class="num"><span class="bar" style="width:74px"></span>74</td></tr>
+          <tr><td>Acciones defensivas</td><td class="num"><span class="bar" style="width:70px"></span>70</td></tr>
+          <tr><td>Ocasiones creadas</td><td class="num"><span class="bar" style="width:68px"></span>68</td></tr>
+          <tr><td>Toques</td><td class="num"><span class="bar" style="width:52px"></span>52</td></tr>
+          <tr><td>Goles</td><td class="num"><span class="bar lo" style="width:24px"></span>24</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="mute" style="font-size:14px;margin-top:12px">Fuente: FotMob. Percentiles sobre jugadores con minutos suficientes en la posición.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+        <a class="btn" href="/informe/">Leer el informe completo <span class="ar">→</span></a>
+        <a class="btn line" href="/informe/Ninety_Analytics_informe_muestra.pdf">Descargar PDF</a>
+      </div>
+    </div>
+    <figure>
+      <img src="https://images.unsplash.com/photo-1556056504-5c7696c4c28d?w=1200&q=70&auto=format&fit=crop" alt="Vista aérea de un campo de fútbol iluminado de noche" width="1200" height="900" loading="lazy">
+      <figcaption>Cada conclusión del informe se apoya en datos de partido y en vídeo.</figcaption>
+    </figure>
   </div>
-  <div class="rv" id="faqs"></div>
-</div></section>
+</section>
 
-<section id="contacto" style="padding-top:0"><div class="wrap">
-  <div class="cbox rv">
-    <div style="position:relative">
-      <div class="eyebrow">Primer informe gratis</div>
-      <h2>¿Qué jugador quieres presentar?</h2>
-      <p class="sub">Cuéntanos a quién y a qué tipo de club. Te respondemos en 24 horas con lo que necesitamos para empezar.</p>
-      <a class="mail" href="mailto:ninetyanalytics.football@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>ninetyanalytics.football@gmail.com</a>
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Proceso</div><h2 style="color:#fff">De tu encargo al informe en cinco días laborables.</h2></div>
+      <p class="lede">Trabajamos con un solo interlocutor por agencia y te mantenemos al tanto en cada paso.</p>
+    </div>
+    <ol class="steps steps-ol">
+      <li><div class="d">Día 1</div><h3>Encargo</h3><p>Nos indicas el jugador, su liga y el tipo de club al que quieres presentarlo. Si no hay datos públicos, nos facilitas partidos completos.</p></li>
+      <li><div class="d">Días 2–3</div><h3>Análisis</h3><p>Datos de competición por 90 minutos, comparativa por posición y revisión de vídeo acción por acción.</p></li>
+      <li><div class="d">Día 4</div><h3>Redacción</h3><p>Conclusiones en lenguaje de club, con cada afirmación respaldada por una cifra o una jugada.</p></li>
+      <li><div class="d">Día 5</div><h3>Entrega</h3><p>Recibes el informe en PDF y en enlace web. Incluye una ronda de ajustes.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <figure>
+      <img src="https://images.unsplash.com/photo-1777715329434-fe4379703852?w=1200&q=70&auto=format&fit=crop" alt="Grada vacía de un estadio con asientos rojos" width="1200" height="900" loading="lazy">
+    </figure>
+    <div>
+      <div class="kicker">Nuestro criterio</div>
+      <h2>Honesto antes que complaciente.</h2>
+      <p class="lede" style="margin-top:20px">Un informe que solo enseña virtudes no lo lee nadie. Señalamos también lo que el jugador debe mejorar, porque es lo que hace creíble el resto.</p>
+      <ul style="margin:24px 0 0;padding:0;list-style:none;font:500 16px/1.5 Archivo,sans-serif">
+        <li style="padding:12px 0;border-top:1px solid var(--rule)">Citamos la fuente de cada dato.</li>
+        <li style="padding:12px 0;border-top:1px solid var(--rule)">Comparamos solo con jugadores de la misma posición y competición.</li>
+        <li style="padding:12px 0;border-top:1px solid var(--rule)">Si el informe no es favorable, te lo decimos antes de entregarlo.</li>
+        <li style="padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)">Los informes son confidenciales: solo los ves tú y los clubes que elijas.</li>
+      </ul>
+      <a class="btn line" style="margin-top:28px" href="/metodologia/">Ver la metodología <span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Tarifas</div><h2>Precios cerrados, sin permanencia.</h2></div>
+      <p class="lede">El primer informe para una agencia nueva no tiene coste. Precios sin IVA.</p>
+    </div>
+    <div class="prices">
+      <div class="price"><div class="tag">Por encargo</div><h3>Informe de jugador</h3><div class="amt">250 € <small>/ informe</small></div>
+        <ul><li>Informe completo en PDF y web</li><li>Jugadas clave en vídeo</li><li>Una ronda de ajustes</li></ul>
+        <a class="btn line" href="#contacto">Solicitar</a></div>
+      <div class="price feat"><div class="tag">Para agencias</div><h3>Cartera</h3><div class="amt">690 € <small>/ mes</small></div>
+        <ul><li>Hasta 4 informes al mes</li><li>Actualización trimestral</li><li>Comparativas por posición</li><li>Contacto directo por WhatsApp</li></ul>
+        <a class="btn" href="#contacto">Solicitar</a></div>
+      <div class="price"><div class="tag">Ventana de mercado</div><h3>A medida</h3><div class="amt">Consultar</div>
+        <ul><li>Entregas urgentes en 48 horas</li><li>Búsqueda de clubes donde encaja</li><li>Paquetes para toda la cartera</li></ul>
+        <a class="btn line" href="#contacto">Hablemos</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Análisis</div><h2>Lo que escribimos.</h2></div>
+      <p class="lede"><a href="/analisis/">Ver todos los artículos →</a></p>
+    </div>
+    <div class="posts">
+      <a class="post" href="/analisis/como-leer-un-percentil/"><img src="https://images.unsplash.com/photo-1459865264687-595d652de67e?w=800&q=70&auto=format&fit=crop" alt="Línea blanca sobre el césped" width="800" height="533" loading="lazy"><div class="meta">Metodología · 6 min</div><h3>Cómo leer un percentil en un informe de jugador</h3><p>Qué significa estar en el percentil 74 y por qué importa con quién te comparas.</p></a>
+      <a class="post" href="/analisis/que-mira-un-director-deportivo/"><img src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=800&q=70&auto=format&fit=crop" alt="Balón sobre el césped" width="800" height="533" loading="lazy"><div class="meta">Mercado · 5 min</div><h3>Qué mira un director deportivo en los dos primeros minutos</h3><p>Cómo ordenar un informe para que llegue a la segunda página.</p></a>
+      <a class="post" href="/informe/"><img src="https://images.unsplash.com/photo-1759210720456-c9814f721479?w=800&q=70&auto=format&fit=crop" alt="Campo de fútbol de noche visto desde arriba" width="800" height="533" loading="lazy"><div class="meta">Caso · LaLiga 2026/27</div><h3>Isi Palazón: crea ocasiones y trabaja sin balón</h3><p>El informe de muestra completo, con datos y conclusiones.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap faq" style="max-width:880px">
+    <div class="kicker">Preguntas frecuentes</div>
+    <h2 style="margin-bottom:32px">Antes de encargar un informe</h2>
+    <details><summary>¿De dónde salen los datos?</summary><p>De estadísticas públicas de la competición y de proveedores de datos cuando el agente tiene acceso. En categorías sin datos públicos, analizamos el vídeo de partidos completos acción por acción. Cada informe indica sus fuentes.</p></details>
+    <details><summary>¿Qué necesitáis de mí?</summary><p>El nombre del jugador, la liga en la que compite y el objetivo del informe. Si no hay datos públicos de su categoría, varios partidos completos en vídeo.</p></details>
+    <details><summary>¿Es confidencial?</summary><p>Sí. El informe es para ti y para los clubes a los que decidas enviarlo. No publicamos nada sin permiso.</p></details>
+    <details><summary>¿Trabajáis con jugadores de fuera de España?</summary><p>Sí, con cualquier competición de la que haya datos o vídeo disponibles.</p></details>
+    <details><summary>¿Y si el análisis no le favorece?</summary><p>Te lo decimos antes de entregar el informe. Saber qué clubes no encajan también ahorra tiempo en una negociación.</p></details>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap contact">
+    <div>
+      <div class="kicker">Contacto</div>
+      <h2>Cuéntanos a quién quieres presentar.</h2>
+      <p class="lede" style="margin-top:20px">Respondemos en un día laborable con lo que necesitamos para empezar. El primer informe para agencias nuevas no tiene coste.</p>
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:ninetyanalytics.football@gmail.com">ninetyanalytics.football@gmail.com</a></dd>
+        <dt>Plazo habitual</dt><dd>5 días laborables</dd>
+        <dt>Formato</dt><dd>PDF y enlace web</dd>
+      </dl>
     </div>
     <form id="form">
-      <div class="two">
-        <div><label for="name">Nombre</label><input id="name" required autocomplete="name" placeholder="Tu nombre"></div>
-        <div><label for="agency">Agencia</label><input id="agency" autocomplete="organization" placeholder="Nombre de la agencia"></div>
+      <div class="row2">
+        <div><label for="name">Nombre</label><input id="name" required autocomplete="name"></div>
+        <div><label for="agency">Agencia</label><input id="agency" autocomplete="organization"></div>
       </div>
-      <div class="two">
-        <div><label for="email">Email</label><input id="email" type="email" required autocomplete="email" placeholder="tu@agencia.com"></div>
-        <div><label for="phone">Teléfono o WhatsApp</label><input id="phone" type="tel" autocomplete="tel" placeholder="+34"></div>
+      <div class="row2">
+        <div><label for="email">Email</label><input id="email" type="email" required autocomplete="email"></div>
+        <div><label for="phone">Teléfono</label><input id="phone" type="tel" autocomplete="tel"></div>
       </div>
-      <div class="two">
-        <div><label for="pos">Posición del jugador</label><select id="pos"><option>Portero</option><option>Defensa central</option><option>Lateral</option><option>Mediocentro</option><option>Mediapunta</option><option selected>Extremo</option><option>Delantero</option></select></div>
-        <div><label for="league">Liga en la que juega</label><input id="league" placeholder="Ej. Primera Federación"></div>
+      <div class="row2">
+        <div><label for="player">Jugador</label><input id="player" placeholder="Nombre y club actual"></div>
+        <div><label for="pos">Posición</label><select id="pos"><option>Portero</option><option>Central</option><option>Lateral</option><option>Mediocentro</option><option>Mediapunta</option><option selected>Extremo</option><option>Delantero</option></select></div>
       </div>
-      <div><label for="goal">¿Para qué lo necesitas?</label><textarea id="goal" rows="3" placeholder="Ej. Presentarlo a clubes de Segunda División este verano"></textarea></div>
-      <button class="btn btn-y" type="submit">Quiero mi informe gratis <svg><use href="#ar"/></svg></button>
-      <div id="sent" role="status">Se abrirá tu correo con la solicitud ya escrita: solo tienes que pulsar Enviar.</div>
+      <div><label for="league">Competición</label><input id="league" placeholder="Ej. Primera Federación, grupo 1"></div>
+      <div><label for="goal">Objetivo del informe</label><textarea id="goal" rows="4" placeholder="Ej. Presentarlo a clubes de Segunda División en el mercado de verano"></textarea></div>
+      <div><button class="btn" type="submit">Enviar solicitud <span class="ar">→</span></button></div>
+      <p class="note">Al enviar se abrirá tu programa de correo con la solicitud redactada. Tratamos tus datos solo para responderte. <a href="/privacidad/">Privacidad</a>.</p>
+      <div id="sent" role="status">Se ha abierto tu correo con la solicitud. Solo falta pulsar Enviar.</div>
     </form>
   </div>
-</div></section>
-
+</section>
+</main>
 <footer><div class="wrap">
-  <div class="fg">
-    <div><a class="logo" href="#top"><b>90</b>Ninety <span>Analytics</span></a><p>Informes de rendimiento de futbolistas para agentes y agencias de representación.</p></div>
-    <div><h4>Servicio</h4><a href="#informe">El informe</a><a href="/informe/">Informe de muestra</a><a href="#precios">Precios</a></div>
-    <div><h4>Contacto</h4><a href="mailto:ninetyanalytics.football@gmail.com">Email</a><a href="#contacto">Primer informe gratis</a><a href="#faq">Preguntas frecuentes</a></div>
+  <div class="fgrid">
+    <div>
+      <a class="brand" href="/"><span class="mk">90</span><span class="nm">Ninety Analytics<small>Football performance reports</small></span></a>
+      <p class="about">Informes de rendimiento de futbolistas para agentes y agencias de representación. Datos, vídeo y criterio para presentar a cada jugador ante los clubes.</p>
+    </div>
+    <div><h4>Servicio</h4><a href="/servicios/">Servicios</a><a href="/informe/">Informe de muestra</a><a href="/tarifas/">Tarifas</a><a href="/metodologia/">Metodología</a></div>
+    <div><h4>Recursos</h4><a href="/analisis/">Análisis</a><a href="/analisis/como-leer-un-percentil/">Cómo leer un percentil</a><a href="/analisis/que-mira-un-director-deportivo/">Qué mira un director deportivo</a></div>
+    <div><h4>Contacto</h4><a href="mailto:ninetyanalytics.football@gmail.com">ninetyanalytics.football@gmail.com</a><a href="/#contacto">Solicitar informe</a></div>
   </div>
-  <div class="legal"><span>© 2026 Ninety Analytics</span><span>Datos de fuentes públicas citadas en cada informe.</span></div>
+  <div class="legal">
+    <span>© <span id="yr">2026</span> Ninety Analytics · <a href="/privacidad/">Privacidad y aviso legal</a></span>
+    <span>Fotografías: Emilio Garcia, Bence Balla-Schottner, Wesley Tingey, Sandro Schuh, Tahamie Farooqui y T, vía Unsplash.</span>
+  </div>
 </div></footer>
-
-<script>
-{
-const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
-// Real percentiles from the sample report (FotMob, LaLiga 2026/27)
-const m=[['Duelos aéreos',74],['Acciones def.',70],['Ocasiones',68],['Toques',52],['Tiros',50],['Goles',24]];
-const cx=150,cy=140,R=95,pt=(k,r)=>{const a=(-90+60*k)*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]};
-let s='';
-[.25,.5,.75,1].forEach(f=>{s+=`<polygon points="${m.map((_,k)=>pt(k,R*f).join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,${f==1?.16:.07})"/>`});
-m.forEach((_,k)=>{const[x,y]=pt(k,R);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,.07)"/>`});
-s+=`<polygon points="${m.map(([,v],k)=>pt(k,R*v/100).join(',')).join(' ')}" fill="rgba(43,209,126,.22)" stroke="#2bd17e" stroke-width="2" stroke-linejoin="round"/>`;
-m.forEach(([,v],k)=>{const[x,y]=pt(k,R*v/100);s+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#2bd17e"/>`});
-m.forEach(([l],k)=>{const[x,y]=pt(k,R+18);const a=Math.abs(x-cx)<5?'middle':x>cx?'start':'end';s+=`<text x="${x}" y="${y+3}" text-anchor="${a}">${l}</text>`});
-$('radar').innerHTML=s;
-$('bars').innerHTML=m.slice(0,4).concat([m[5]]).map(([l,v])=>`<div class="bar${v<40?' lo':''}"><span>${l}</span><i style="--w:${v}%"></i><span>P${v}</span></div>`).join('');
-// distribution strip: league players vs highlighted player
-let d='';for(let i=0;i<60;i++){const x=10+i*9.8,h=12+Math.round(60*Math.exp(-Math.pow((i-30)/13,2)));d+=`<rect x="${x}" y="${80-h}" width="6" height="${h}" rx="2" fill="${i==44?'#ffd83d':'rgba(255,255,255,.12)'}"/>`}
-d+=`<text x="${10+44*9.8+3}" y="10" text-anchor="middle" font-size="11" font-family="JetBrains Mono" fill="#ffd83d">P74</text>`;
-$('dist').innerHTML=d;
-const faqs=[
- ['¿De dónde salen los datos?','De estadísticas públicas de la competición, de plataformas de datos cuando el agente tiene acceso y, en categorías sin datos, de nuestro propio análisis del vídeo, acción por acción. Siempre citamos la fuente.'],
- ['¿Qué necesitáis de mí?','El nombre del jugador, su liga y, si no hay datos públicos, los vídeos de varios partidos completos.'],
- ['¿Es confidencial?','Sí. Los informes son solo para ti y para los clubes a los que decidas enviarlos. No publicamos nada sin tu permiso.'],
- ['¿Hacéis informes de jugadores de fuera de España?','Sí, de cualquier liga de la que haya datos o vídeo disponible.'],
- ['¿Y si el informe no es favorable?','Te lo decimos antes de entregarlo. Un informe honesto te ayuda a saber a qué clubes llamar y a cuáles no.']
-];
-$('faqs').innerHTML=faqs.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
-$('form').addEventListener('submit',e=>{e.preventDefault();const v=i=>$(i).value.trim();const body=`Nombre: ${v('name')}\nAgencia: ${v('agency')}\nEmail: ${v('email')}\nTeléfono: ${v('phone')}\nPosición del jugador: ${v('pos')}\nLiga: ${v('league')}\n\n${v('goal')}`;location.href='mailto:ninetyanalytics.football@gmail.com?subject='+encodeURIComponent('Primer informe gratis · '+(v('agency')||v('name')))+'&body='+encodeURIComponent(body);$('sent').style.display='block'});
-const nav=$('nav'),onS=()=>nav.classList.toggle('on',scrollY>10);addEventListener('scroll',onS,{passive:true});onS();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
-}
-</script>
+<script src="/assets/site.js"></script>
 </body>
 </html>
