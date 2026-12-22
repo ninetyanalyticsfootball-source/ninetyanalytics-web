@@ -280,3 +280,78 @@ footer.site .brand .nm small{color:#7F8C99}
   .fgrid{grid-template-columns:1fr}
   .cta-band h2{font-size:28px}
 }
+
+/* ---------- Motion ---------- */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+header.nav{transition:box-shadow .3s,background .3s}
+header.nav.scrolled{box-shadow:0 8px 24px -16px rgba(15,30,46,.45);background:rgba(247,245,240,.94);backdrop-filter:saturate(1.2) blur(8px)}
+.btn .ar{transition:transform .25s}
+.btn:hover .ar,.card:hover .more:after{transform:translateX(4px)}
+.card{transition:background .25s,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -28px rgba(15,30,46,.45);position:relative;z-index:1}
+.hero .bg img{animation:kb 22s ease-out both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero .wrap>div:first-child>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>div:first-child>*:nth-child(2){animation-delay:.08s}.hero .wrap>div:first-child>*:nth-child(3){animation-delay:.16s}.hero .wrap>div:first-child>*:nth-child(4){animation-delay:.24s}
+.hero-card{animation:up 1s .25s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero .bg img,.hero .wrap>div:first-child>*,.hero-card{animation:none}.card:hover{transform:none}}
+
+/* ---------- React islands ---------- */
+html:not(.js) .needs-js{display:none}
+.rx-hero .hd b.rx-fade{animation:fd .5s both}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rx-hero .ft a{color:var(--navy);font-weight:600;text-decoration:none}
+.rx-hero .ft a:hover{color:var(--brass)}
+.rx-radar{width:100%;height:auto;display:block}
+.rx-dots{display:flex;justify-content:center;gap:8px;margin:4px 0 8px}
+.rx-dots button{width:26px;height:4px;border:0;padding:0;background:var(--stone);cursor:pointer;transition:background .3s,width .3s}
+.rx-dots button.on{background:var(--brass);width:40px}
+.rx-explorer{background:var(--paper);border:1px solid var(--stone)}
+.rx-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--stone)}
+.rx-tabs button{background:none;border:0;border-right:1px solid var(--stone);padding:20px 24px;text-align:left;cursor:pointer;font:inherit;color:var(--slate);position:relative;transition:background .25s,color .25s}
+.rx-tabs button:last-child{border-right:0}
+.rx-tabs button b{display:block;font:500 19px/1.2 var(--serif);color:var(--navy)}
+.rx-tabs button small{font-size:13px}
+.rx-tabs button:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.rx-tabs button.on{background:var(--ivory)}
+.rx-tabs button.on:after{transform:scaleX(1)}
+.rx-tabs button:hover{background:var(--stone2)}
+.rx-body{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;padding:40px;align-items:center}
+.rx-right{animation:fd .5s both}
+.rx-right h3{font:500 26px/1.25 var(--serif);color:var(--navy);margin:10px 0 22px}
+.rx-kpis{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--navy);border-bottom:1px solid var(--stone);margin-bottom:24px}
+.rx-kpis div{padding:14px 10px 14px 0}
+.rx-kpis b{display:block;font:500 30px/1 var(--serif);color:var(--navy)}
+.rx-kpis span{font-size:12.5px;color:var(--slate)}
+.rx-bars .row{display:grid;grid-template-columns:150px 1fr 32px;gap:12px;align-items:center;font-size:14px;padding:6px 0}
+.rx-bars i{display:block;height:10px;background:var(--stone2);position:relative;overflow:hidden}
+.rx-bars em{position:absolute;left:0;top:0;bottom:0;transition:width 1s cubic-bezier(.2,.7,.2,1),background .4s}
+.rx-bars b{text-align:right;font-weight:600}
+.rx-cap{font-size:12.5px;color:var(--slate);margin:14px 0 24px}
+
+/* ---------- Published reports ---------- */
+.reports{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:28px}
+.report{background:var(--paper);border:1px solid var(--stone);padding:28px;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.report:hover{transform:translateY(-4px);box-shadow:0 22px 40px -28px rgba(15,30,46,.45)}
+.report .rhd{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--slate);border-bottom:1px solid var(--stone);padding-bottom:12px}
+.report .ref{font-weight:600;letter-spacing:.12em;color:var(--brass)}
+.report h3{font:500 26px/1.2 var(--serif);margin:18px 0 6px}
+.report h3 a{color:var(--navy);text-decoration:none}
+.report .tag{color:var(--slate);font-size:15px;min-height:48px}
+.report .thumb{margin:10px -8px}
+.report .thumb svg{width:100%;height:auto;display:block}
+.report dl{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 22px;border-top:1px solid var(--stone)}
+.report dl div{padding-top:12px}
+.report dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.report dd{margin:4px 0 0;font:500 18px/1.2 var(--serif);color:var(--navy)}
+.report .acts{margin-top:auto;display:flex;align-items:center;gap:18px}
+@media (max-width:1060px){.reports{grid-template-columns:1fr 1fr}.rx-body{gap:28px;padding:28px}}
+@media (max-width:900px){.rx-body{grid-template-columns:1fr}.rx-tabs button{padding:14px 12px}.rx-tabs button b{font-size:16px}.rx-tabs button small{display:none}}
+@media (max-width:560px){.reports{grid-template-columns:1fr}.rx-body{padding:20px 16px}.rx-kpis b{font-size:24px}.rx-bars .row{grid-template-columns:118px 1fr 28px;font-size:13px}.rx-right h3{font-size:21px}}.card .more:after{display:inline-block;transition:transform .25s}
+.rx-kpis b span{font:inherit;color:inherit}
+.report .ref{white-space:nowrap}
+.report dt{font-size:10.5px;letter-spacing:.08em}
+.report dd{white-space:nowrap}
+@media (max-width:900px){.reports{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}}
