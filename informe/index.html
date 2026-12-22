@@ -3,207 +3,285 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Informe de muestra · Ninety Analytics</title>
-<meta name="description" content="Ejemplo de informe de rendimiento de un futbolista hecho con datos públicos.">
-<meta property="og:title" content="Informe de muestra · Ninety Analytics">
-<meta property="og:description" content="Ejemplo de informe de rendimiento de un futbolista hecho con datos públicos.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://ninetyanalytics.com/informe/">
+<title>Informe de rendimiento · Isi Palazón · Ninety Analytics</title>
+<meta name="description" content="Informe de muestra de Ninety Analytics: Isi Palazón (Rayo Vallecano), LaLiga 2026/27. Percentiles, producción por 90 minutos, remate, regularidad y encaje táctico.">
+<meta name="theme-color" content="#0F1E2E">
 <link rel="canonical" href="https://ninetyanalytics.com/informe/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23ffd83d%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2232%22 text-anchor=%22middle%22 fill=%22%230a3f29%22%3E90%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%230F1E2E%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Georgia%22 font-weight=%22bold%22 font-size=%2226%22 text-anchor=%22middle%22 fill=%22%23C7AA77%22%3E90%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a14);--ink:light-dark(#0c1f17,#ecf5f0);--g:light-dark(#506259,#9fb7ab);--l:light-dark(#dde7e2,#1f3a2f);--pitch:#0f5a3a;--y:#ffd83d;--p:light-dark(#f3f7f5,#102419)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0 0 .45em}
-h1{font-size:clamp(38px,5.6vw,60px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:22px;font-weight:600}
-p{margin:0 0 1em;max-width:68ch}a{color:inherit}
-.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.in{max-width:1100px;margin:0 auto}
-.top{background:var(--pitch);color:#fff}
-.tag{display:inline-block;background:var(--y);color:#2b2300;font-weight:600;border-radius:6px;padding:3px 10px;font-size:13.5px;margin-bottom:14px}
-.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);align-items:end}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.facts div{border-top:2px solid rgba(255,255,255,.35);padding-top:6px}
-.facts span{display:block;font-size:13.5px;color:#bfe0cf}.facts b{font-size:17px}
-.verdict{background:rgba(0,0,0,.2);border-left:5px solid var(--y);padding:16px 18px;margin-top:22px}
-.verdict p{margin:0;color:#e6f4ec;font-size:17px}
-@media(max-width:780px){.head{grid-template-columns:minmax(0,1fr)}}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
-.kpis div{border-top:3px solid var(--y);padding-top:8px}
-.kpis b{display:block;font:800 40px/1 "Saira Condensed"}
-.kpis span{font-size:13.5px;color:#bfe0cf}
-@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-.bars{display:grid;gap:10px;margin-top:10px}
-.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14.5px}
-.bar .t{height:16px;background:var(--l);border-radius:8px;overflow:hidden}
-.bar .t i{display:block;height:100%;border-radius:8px}
-.bar b{text-align:right;white-space:nowrap}
-.note{font-size:13.5px;color:var(--g)}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--l)}
-th{font-weight:600;color:var(--g)}
-td.n{text-align:right;font-variant-numeric:tabular-nums}
-.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.list li{padding:12px 14px;border:1.5px solid var(--l);background:var(--bg)}
-.list li b{display:block}
-.plus li{border-left:5px solid #1f9d63}
-.minus li{border-left:5px solid #e0a100}
-.panel{background:var(--p)}
-.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
-.fit div{border:1.5px solid var(--l);border-radius:12px;padding:16px;background:var(--bg)}
-.fit b{font-family:"Saira Condensed";font-size:26px;color:var(--pitch)}
-:root[data-theme=dark] .fit b{color:var(--y)}
-@media(max-width:760px){.fit{grid-template-columns:minmax(0,1fr)}}
-footer{border-top:1px solid var(--l)}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--g)}.stack td:empty{display:none}}
-.brand{background:#0a3f29;color:#fff;padding:14px max(5vw,16px)}
-.brand .in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.blogo{font:800 24px "Saira Condensed",sans-serif;display:flex;gap:8px;align-items:center}
-.blogo i{font-style:normal;background:var(--y);color:#2b2300;border-radius:6px;padding:0 6px;font-size:19px}
-.bmeta{font-size:13px;color:#b9d9c8;text-align:right}
-.method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px}
-.method div{border-top:3px solid var(--pitch);padding-top:8px;font-size:14.5px}
-.method b{display:block}
-@media(max-width:760px){.method{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.endbar{background:#0a3f29;color:#d4ebdf}
-.endbar .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-@media print{.endbar a{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}section,.list li,.fit div,tr{break-inside:avoid}h2{break-after:avoid}}
+:root{--navy:#0F1E2E;--ink:#141A21;--ivory:#F7F5F0;--stone:#E4DFD5;--stone2:#EFEBE3;--slate:#5E6B78;--brass:#A9874F;--brass2:#C7AA77;--teal:#2E6B6B;--clay:#B65F43;--serif:'Source Serif 4',Georgia,serif;--sans:'Inter',system-ui,Arial,sans-serif}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#D9D4CA;color:var(--ink);font:400 10.5pt/1.55 var(--sans);font-feature-settings:'tnum' 1}
+.bar-top{position:sticky;top:0;z-index:5;background:var(--navy);color:#C6D0DA;font:500 13px/1 var(--sans)}
+.bar-top .in{max-width:210mm;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:52px;padding:0 4px;gap:12px}
+.bar-top a{color:#fff;text-decoration:none}
+.bar-top .dl{background:var(--brass);padding:10px 14px}
+.page{width:210mm;height:297mm;margin:24px auto;background:#fff;position:relative;overflow:hidden;box-shadow:0 10px 30px -12px rgba(15,30,46,.35);padding:16mm 16mm 20mm;display:flex;flex-direction:column}
+.ph{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--stone);padding-bottom:9px;margin-bottom:16px;font-size:8.5pt;color:var(--slate)}
+.logo{display:flex;align-items:center;gap:8px;font:600 11pt/1 var(--serif);color:var(--navy)}
+.logo i{font-style:normal;width:22px;height:22px;background:var(--navy);color:var(--brass2);display:grid;place-items:center;font-size:9pt}
+.pf{position:absolute;left:16mm;right:16mm;bottom:9mm;display:flex;justify-content:space-between;border-top:1px solid var(--stone);padding-top:7px;font-size:8pt;color:var(--slate)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--navy);margin:0;letter-spacing:-.01em}
+h2{font-size:19pt;line-height:1.15;margin-bottom:4px}
+h3{font-size:12.5pt;margin-bottom:6px}
+.eb{font:600 7.5pt/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brass);display:block;margin-bottom:8px}
+.sub{color:var(--slate);font-size:9.5pt;margin:0 0 12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9mm}
+.g2.lead{grid-template-columns:1.2fr .8fr}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
+.blk{margin-bottom:9mm}
+.chart svg{width:100%;height:auto;display:block}
+.cap{font-size:8pt;color:var(--slate);margin-top:6px}
+p{margin:0 0 8px}
+
+/* cover */
+.cover{background:var(--navy);color:#C6D0DA;padding:20mm 18mm}
+.cover .logo{color:#fff}.cover .logo i{background:var(--brass);color:#fff}
+.cover .top{display:flex;justify-content:space-between;font-size:9pt}
+.cover .mid{margin-top:52mm}
+.cover .eb{color:var(--brass2)}
+.cover h1{color:#fff;font-size:44pt;line-height:1.02;margin:6mm 0 5mm}
+.cover .role{font:400 15pt/1.4 var(--serif);color:#DCE3EA}
+.cover .rule{width:24mm;height:2px;background:var(--brass);margin:14mm 0 10mm}
+.cover dl{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm 8mm;margin:0}
+.cover dt{font:600 7pt/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#8FA1B2}
+.cover dd{margin:5px 0 0;font:500 11.5pt/1.3 var(--sans);color:#fff}
+.cover .bot{position:absolute;left:18mm;right:18mm;bottom:16mm;display:flex;justify-content:space-between;align-items:flex-end;font-size:8.5pt;color:#8FA1B2;border-top:1px solid rgba(255,255,255,.15);padding-top:8px}
+
+/* summary */
+.verdict{background:var(--ivory);border-left:3px solid var(--brass);padding:12px 16px;font:400 12pt/1.5 var(--serif);color:var(--navy);margin-bottom:8mm}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--navy);border-bottom:1px solid var(--stone);margin-bottom:9mm}
+.kpis div{padding:10px 8px 10px 0}
+.kpis b{display:block;font:500 21pt/1 var(--serif);color:var(--navy)}
+.kpis span{font-size:8pt;color:var(--slate)}
+table{width:100%;border-collapse:collapse;font-size:9pt}
+th{font:600 7pt/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--slate);text-align:left;padding:7px 6px;border-bottom:1px solid var(--navy)}
+td{padding:6.5px 6px;border-bottom:1px solid var(--stone)}
+td.n,th.n{text-align:right}
+.ficha td:first-child{color:var(--slate);width:38%}
+.legend{display:flex;gap:14px;font-size:8pt;color:var(--slate);margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:9px;height:9px;margin-right:5px;vertical-align:-1px}
+
+/* assessment */
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:8px 0 8px 14px;border-top:1px solid var(--stone);position:relative;font-size:9.5pt}
+.list li b{display:block;font:500 10.5pt/1.3 var(--serif);color:var(--navy);margin-bottom:2px}
+.list li:before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px}
+.list.plus li:before{background:var(--teal)}.list.minus li:before{background:var(--clay)}
+.fit{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.fit div{border-top:3px solid var(--stone);padding-top:8px;font-size:9pt}
+.fit div.hi{border-color:var(--teal)}.fit div.md{border-color:var(--brass)}.fit div.lo{border-color:var(--clay)}
+.fit b{display:block;font:500 10.5pt/1.3 var(--serif);color:var(--navy);margin-bottom:3px}
+.method{display:grid;grid-template-columns:1fr 1fr;gap:4mm 8mm;font-size:8.8pt}
+.method b{display:block;font:600 7pt/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin-bottom:4px}
+.keys{margin-top:auto;margin-bottom:10mm;background:var(--ivory);padding:12px 14px 14px}
+.keys h3{margin-bottom:10px}
+.keys .g3 div{font-size:8.8pt;color:var(--ink)}
+.keys b{display:block;font:500 15pt/1 var(--serif);color:var(--brass);margin-bottom:6px}
+.keys span{display:block;font:500 10.5pt/1.3 var(--serif);color:var(--navy);margin-bottom:4px}
+.disc{font-size:7.8pt;color:var(--slate);border-top:1px solid var(--stone);padding-top:8px;margin-top:auto}
+.donuts{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:center}
+.donuts .k{font-size:8.5pt;color:var(--slate)}
+.donuts .k i{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:-1px}
+
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .bar-top{display:none}
+  .page{margin:0;box-shadow:none;page-break-after:always;break-after:page}
+  .page:last-child{page-break-after:auto;break-after:auto}
+}
+@media screen and (max-width:820px){
+  .page{width:auto;height:auto;margin:14px 10px;padding:22px 18px 60px}
+  .g2,.g2.lead,.g3,.fit,.method{grid-template-columns:1fr;gap:20px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .cover{padding:28px 22px 90px}.cover .mid{margin-top:60px}.cover h1{font-size:40px}
+  .cover dl{grid-template-columns:1fr 1fr}
+  .pf{left:18px;right:18px;bottom:14px}
+  .bar-top .in{padding:0 12px}.bar-top .hide-s{display:none}
+}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="brand"><div class="in"><a href="/" class="blogo" style="color:#fff;text-decoration:none"><i>90</i>Ninety Analytics</a><span class="bmeta">Informe de rendimiento de jugador · Ref. NA-001<br>Diciembre de 2026</span></div></div>
-<header class="band top"><div class="in">
-  <span class="tag">Informe de muestra · datos públicos de FotMob a 22 de diciembre de 2026</span>
-  <div class="head">
-    <div>
-      <h1>Isi Palazón: mediapunta zurdo que crea ocasiones y trabaja sin balón. Le falta el gol.</h1>
-    </div>
-    <div class="facts">
-      <div><span>Club</span><b>Rayo Vallecano</b></div>
-      <div><span>Edad</span><b>31 años (27-12-1994)</b></div>
-      <div><span>Posición</span><b>Mediocentro ofensivo</b></div>
-      <div><span>También</span><b>Mediocentro, delantero</b></div>
-      <div><span>Pie · altura</span><b>Izquierdo · 169 cm</b></div>
-      <div><span>Contrato</span><b>Hasta 30-06-2028</b></div>
-    </div>
+<div class="bar-top"><div class="in"><a href="/">← Ninety Analytics</a><span class="hide-s">Informe de muestra · 5 páginas</span><a class="dl" href="/informe/Ninety_Analytics_informe_muestra.pdf">Descargar PDF</a></div></div>
+
+<!-- 1 · Portada -->
+<div class="page cover">
+  <div class="top"><span class="logo"><i>90</i>Ninety Analytics</span><span>Ref. NA-001 · Diciembre de 2026</span></div>
+  <div class="mid">
+    <span class="eb">Informe de rendimiento de jugador</span>
+    <h1>Isi Palazón</h1>
+    <div class="role">Mediapunta zurdo · Rayo Vallecano<br>LaLiga 2026/27</div>
+    <div class="rule"></div>
+    <dl>
+      <div><dt>Edad</dt><dd>31 años</dd></div>
+      <div><dt>Pie · altura</dt><dd>Izquierdo · 169 cm</dd></div>
+      <div><dt>Contrato</dt><dd>Hasta junio de 2028</dd></div>
+      <div><dt>Minutos</dt><dd>650 en 12 partidos</dd></div>
+      <div><dt>Comparado con</dt><dd>Mediapuntas y extremos</dd></div>
+      <div><dt>Fuente</dt><dd>FotMob, 22-12-2026</dd></div>
+    </dl>
   </div>
+  <div class="bot"><span>Documento de muestra elaborado con datos públicos.<br>Sin relación con el jugador, su club ni su representante.</span><span>ninetyanalytics.com</span></div>
+</div>
+
+<!-- 2 · Resumen -->
+<div class="page">
+  <div class="ph"><span class="logo"><i>90</i>Ninety Analytics</span><span>Isi Palazón · Resumen ejecutivo</span></div>
+  <span class="eb">01 · Resumen ejecutivo</span>
+  <h2>Crea ocasiones y trabaja sin balón. Le falta el gol.</h2>
+  <p class="sub">Lo esencial del informe en una página.</p>
+  <div class="verdict">Por encima de la mayoría de mediapuntas y extremos de LaLiga en ocasiones creadas, acciones defensivas y duelos aéreos. Por debajo en goles: no ha marcado pese a generar 1,49 goles esperados. Perfil útil para equipos que presionan arriba y buscan un enlace zurdo entre líneas.</div>
   <div class="kpis">
-    <div><b>650</b><span>minutos en LaLiga 2026/27</span></div>
-    <div><b>12 · 8</b><span>partidos · de titular</span></div>
+    <div><b>650′</b><span>minutos en Liga</span></div>
+    <div><b>12 · 8</b><span>partidos · titular</span></div>
     <div><b>2</b><span>asistencias (1,08 xA)</span></div>
     <div><b>0</b><span>goles (1,49 xG)</span></div>
   </div>
-  <div class="verdict"><p><b>Resumen:</b> en lo que va de LaLiga 2026/27 está por encima de la mayoría de mediapuntas y extremos en ocasiones creadas, acciones defensivas y duelos aéreos, pero por debajo en goles: no ha marcado pese a generar 1,49 goles esperados. Viene de su mejor tramo: 3 asistencias en sus últimos 6 partidos entre Liga y Copa. Perfil útil para equipos que presionan arriba y buscan un enlace zurdo entre líneas.</p></div>
-</div></header>
+  <div class="g2 lead">
+    <div class="chart">
+      <h3>Perfil frente a su posición</h3>
+      <svg viewBox="-62 -24 484 396"xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Radar de percentiles" font-family="Inter,system-ui,Arial,sans-serif"><polygon points="180.0,147.6 208.1,163.8 208.1,196.2 180.0,212.4 151.9,196.2 151.9,163.8" fill="none" stroke="#E4DFD5" stroke-width="1"/><polygon points="180.0,115.2 236.1,147.6 236.1,212.4 180.0,244.8 123.9,212.4 123.9,147.6" fill="none" stroke="#5E6B78" stroke-width="1" stroke-dasharray="3 3"/><polygon points="180.0,82.8 264.2,131.4 264.2,228.6 180.0,277.2 95.8,228.6 95.8,131.4" fill="none" stroke="#E4DFD5" stroke-width="1"/><polygon points="180.0,50.4 292.2,115.2 292.2,244.8 180.0,309.6 67.8,244.8 67.8,115.2" fill="none" stroke="#E4DFD5" stroke-width="1"/><line x1="180.0" y1="180.0" x2="180.0" y2="50.4" stroke="#E4DFD5"/><line x1="180.0" y1="180.0" x2="292.2" y2="115.2" stroke="#E4DFD5"/><line x1="180.0" y1="180.0" x2="292.2" y2="244.8" stroke="#E4DFD5"/><line x1="180.0" y1="180.0" x2="180.0" y2="309.6" stroke="#E4DFD5"/><line x1="180.0" y1="180.0" x2="67.8" y2="244.8" stroke="#E4DFD5"/><line x1="180.0" y1="180.0" x2="67.8" y2="115.2" stroke="#E4DFD5"/><polygon points="180.0,84.1 258.6,134.6 256.3,224.1 180.0,247.4 123.9,212.4 153.1,164.4" fill="#0F1E2E" fill-opacity=".14" stroke="#0F1E2E" stroke-width="2"/><circle cx="180.0" cy="84.1" r="4" fill="#2E6B6B" stroke="#fff" stroke-width="1.5"/><circle cx="258.6" cy="134.6" r="4" fill="#2E6B6B" stroke="#fff" stroke-width="1.5"/><circle cx="256.3" cy="224.1" r="4" fill="#2E6B6B" stroke="#fff" stroke-width="1.5"/><circle cx="180.0" cy="247.4" r="4" fill="#5E6B78" stroke="#fff" stroke-width="1.5"/><circle cx="123.9" cy="212.4" r="4" fill="#5E6B78" stroke="#fff" stroke-width="1.5"/><circle cx="153.1" cy="164.4" r="4" fill="#B65F43" stroke="#fff" stroke-width="1.5"/><text y="-1.1" text-anchor="middle" font-size="14" fill="#5E6B78"><tspan x="180.0" dy="0">Duelos</tspan><tspan x="180.0" dy="15">aéreos</tspan></text><text x="180.0" y="29.9" text-anchor="middle" font-size="15" font-weight="600" fill="#141A21">74</text><text y="77.9" text-anchor="start" font-size="14" fill="#5E6B78"><tspan x="316.9" dy="0">Acciones</tspan><tspan x="316.9" dy="15">defensivas</tspan></text><text x="316.9" y="108.9" text-anchor="start" font-size="15" font-weight="600" fill="#141A21">70</text><text y="255.1" text-anchor="start" font-size="14" fill="#5E6B78"><tspan x="316.9" dy="0">Ocasiones</tspan><tspan x="316.9" dy="15">creadas</tspan></text><text x="316.9" y="286.1" text-anchor="start" font-size="15" font-weight="600" fill="#141A21">68</text><text y="342.1" text-anchor="middle" font-size="14" fill="#5E6B78"><tspan x="180.0" dy="0">Toques</tspan></text><text x="180.0" y="358.1" text-anchor="middle" font-size="15" font-weight="600" fill="#141A21">52</text><text y="255.1" text-anchor="end" font-size="14" fill="#5E6B78"><tspan x="43.1" dy="0">Tiros</tspan></text><text x="43.1" y="271.1" text-anchor="end" font-size="15" font-weight="600" fill="#141A21">50</text><text y="92.9" text-anchor="end" font-size="14" fill="#5E6B78"><tspan x="43.1" dy="0">Goles</tspan></text><text x="43.1" y="108.9" text-anchor="end" font-size="15" font-weight="600" fill="#141A21">24</text><text x="184.0" y="111.2" font-size="9.5" fill="#5E6B78">50</text></svg>
+      <p class="cap">Percentil 0–100. Línea discontinua: media de la posición (50).</p>
+    </div>
+    <div>
+      <h3>Ficha</h3>
+      <table class="ficha"><tbody>
+        <tr><td>Club</td><td>Rayo Vallecano</td></tr>
+        <tr><td>Nacimiento</td><td>27-12-1994</td></tr>
+        <tr><td>Posición</td><td>Mediocentro ofensivo</td></tr>
+        <tr><td>También</td><td>Mediocentro, delantero</td></tr>
+        <tr><td>Pie</td><td>Izquierdo</td></tr>
+        <tr><td>Altura</td><td>169 cm</td></tr>
+        <tr><td>Contrato</td><td>30-06-2028</td></tr>
+        <tr><td>Últimos 6 partidos</td><td>3 asistencias (Liga y Copa)</td></tr>
+      </tbody></table>
+      <div class="legend" style="margin-top:14px"><span><i style="background:#2E6B6B"></i>65 o más</span><span><i style="background:#5E6B78"></i>40–64</span><span><i style="background:#B65F43"></i>menos de 40</span></div>
+    </div>
+  </div>
+  <div class="keys">
+    <h3>Tres claves para un director deportivo</h3>
+    <div class="g3">
+      <div><b>01</b><span>Genera juego y defiende</span>Pocos mediapuntas combinan su volumen de ocasiones creadas (P68) con su trabajo sin balón (P70).</div>
+      <div><b>02</b><span>El gol, por debajo de lo esperado</span>0 goles con 1,49 xG. Con 16 tiros la muestra es corta: es más probable que mejore que lo contrario.</div>
+      <div><b>03</b><span>Momento de forma</span>3 asistencias en los últimos 6 partidos y titular habitual: llega en su mejor tramo de la temporada.</div>
+    </div>
+  </div>
+  <div class="pf"><span>Ninety Analytics · Informe NA-001</span><span>2</span></div>
+</div>
 
-<section class="band"><div class="in two">
-  <div>
-    <h2>Cómo se compara</h2>
-    <p class="note">Percentil frente a otros centrocampistas ofensivos y extremos, según los «rasgos del jugador» de FotMob. 50 es la media.</p>
-    <div class="bars" id="pct"></div>
-    <p class="note" style="margin-top:12px">Verde: 65 o más · Amarillo: 40 a 64 · Gris: menos de 40</p>
+<!-- 3 · Comparativa y producción -->
+<div class="page">
+  <div class="ph"><span class="logo"><i>90</i>Ninety Analytics</span><span>Isi Palazón · Comparativa y producción</span></div>
+  <span class="eb">02 · Comparativa y producción</span>
+  <h2>Dónde está frente a los de su puesto.</h2>
+  <p class="sub">Percentiles frente a mediapuntas y extremos de LaLiga 2026/27, según los rasgos de jugador de FotMob.</p>
+  <div class="blk chart"><svg viewBox="0 0 700 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Percentiles por métrica" font-family="Inter,system-ui,Arial,sans-serif"><text x="0" y="21" font-size="13" fill="#141A21">Duelos aéreos</text><rect x="150" y="11" width="506" height="12" fill="#E4DFD5" opacity=".6"/><rect x="150" y="11" width="374.4" height="12" fill="#2E6B6B"/><text x="700" y="21" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">74</text><text x="0" y="55" font-size="13" fill="#141A21">Acciones defensivas</text><rect x="150" y="45" width="506" height="12" fill="#E4DFD5" opacity=".6"/><rect x="150" y="45" width="354.2" height="12" fill="#2E6B6B"/><text x="700" y="55" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">70</text><text x="0" y="89" font-size="13" fill="#141A21">Ocasiones creadas</text><rect x="150" y="79" width="506" height="12" fill="#E4DFD5" opacity=".6"/><rect x="150" y="79" width="344.1" height="12" fill="#2E6B6B"/><text x="700" y="89" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">68</text><text x="0" y="123" font-size="13" fill="#141A21">Toques</text><rect x="150" y="113" width="506" height="12" fill="#E4DFD5" opacity=".6"/><rect x="150" y="113" width="263.1" height="12" fill="#5E6B78"/><text x="700" y="123" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">52</text><text x="0" y="157" font-size="13" fill="#141A21">Tiros</text><rect x="150" y="147" width="506" height="12" fill="#E4DFD5" opacity=".6"/><rect x="150" y="147" width="253.0" height="12" fill="#5E6B78"/><text x="700" y="157" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">50</text><text x="0" y="191" font-size="13" fill="#141A21">Goles</text><rect x="150" y="181" width="506" height="12" fill="#E4DFD5" opacity=".6"/><rect x="150" y="181" width="121.4" height="12" fill="#B65F43"/><text x="700" y="191" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">24</text><line x1="403.0" y1="0" x2="403.0" y2="210" stroke="#0F1E2E" stroke-dasharray="3 3"/><text x="403.0" y="226" text-anchor="middle" font-size="11" fill="#5E6B78">media de la posición (50)</text></svg></div>
+  <div class="blk chart">
+    <h3>Producción por 90 minutos</h3>
+    <p class="sub">Totales de la temporada × 90 ÷ 650 minutos.</p>
+    <svg viewBox="0 0 690 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Acciones por 90 minutos" font-family="Inter,system-ui,Arial,sans-serif"><text x="0" y="19" font-size="13" fill="#141A21">Pases que rompen líneas</text><line x1="190" y1="14" x2="640" y2="14" stroke="#E4DFD5"/><line x1="190" y1="14" x2="640.0" y2="14" stroke="#0F1E2E" stroke-width="2"/><circle cx="640.0" cy="14" r="5" fill="#0F1E2E"/><text x="690" y="19" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">4,43</text><text x="0" y="49" font-size="13" fill="#141A21">Recuperaciones</text><line x1="190" y1="44" x2="640" y2="44" stroke="#E4DFD5"/><line x1="190" y1="44" x2="569.7" y2="44" stroke="#0F1E2E" stroke-width="2"/><circle cx="569.7" cy="44" r="5" fill="#0F1E2E"/><text x="690" y="49" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">3,74</text><text x="0" y="79" font-size="13" fill="#141A21">Acciones defensivas</text><line x1="190" y1="74" x2="640" y2="74" stroke="#E4DFD5"/><line x1="190" y1="74" x2="499.4" y2="74" stroke="#0F1E2E" stroke-width="2"/><circle cx="499.4" cy="74" r="5" fill="#0F1E2E"/><text x="690" y="79" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">3,05</text><text x="0" y="109" font-size="13" fill="#141A21">Faltas recibidas</text><line x1="190" y1="104" x2="640" y2="104" stroke="#E4DFD5"/><line x1="190" y1="104" x2="415.0" y2="104" stroke="#0F1E2E" stroke-width="2"/><circle cx="415.0" cy="104" r="5" fill="#0F1E2E"/><text x="690" y="109" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">2,22</text><text x="0" y="139" font-size="13" fill="#141A21">Tiros</text><line x1="190" y1="134" x2="640" y2="134" stroke="#E4DFD5"/><line x1="190" y1="134" x2="415.0" y2="134" stroke="#0F1E2E" stroke-width="2"/><circle cx="415.0" cy="134" r="5" fill="#0F1E2E"/><text x="690" y="139" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">2,22</text><text x="0" y="169" font-size="13" fill="#141A21">Oportunidades creadas</text><line x1="190" y1="164" x2="640" y2="164" stroke="#E4DFD5"/><line x1="190" y1="164" x2="358.8" y2="164" stroke="#0F1E2E" stroke-width="2"/><circle cx="358.8" cy="164" r="5" fill="#0F1E2E"/><text x="690" y="169" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">1,66</text><text x="0" y="199" font-size="13" fill="#141A21">Toques en área rival</text><line x1="190" y1="194" x2="640" y2="194" stroke="#E4DFD5"/><line x1="190" y1="194" x2="344.7" y2="194" stroke="#0F1E2E" stroke-width="2"/><circle cx="344.7" cy="194" r="5" fill="#0F1E2E"/><text x="690" y="199" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">1,52</text><text x="0" y="229" font-size="13" fill="#141A21">Ocasiones claras creadas</text><line x1="190" y1="224" x2="640" y2="224" stroke="#E4DFD5"/><line x1="190" y1="224" x2="260.3" y2="224" stroke="#0F1E2E" stroke-width="2"/><circle cx="260.3" cy="224" r="5" fill="#0F1E2E"/><text x="690" y="229" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">0,69</text><text x="0" y="259" font-size="13" fill="#141A21">Regates exitosos</text><line x1="190" y1="254" x2="640" y2="254" stroke="#E4DFD5"/><line x1="190" y1="254" x2="246.2" y2="254" stroke="#0F1E2E" stroke-width="2"/><circle cx="246.2" cy="254" r="5" fill="#0F1E2E"/><text x="690" y="259" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">0,55</text></svg>
   </div>
-  <div>
-    <h2>Sus números por 90 minutos</h2>
-    <p class="note">Calculados sobre sus 650 minutos en LaLiga 2026/27. Muestra todavía corta: conviene revisarlos a final de temporada.</p>
-    <div class="scroll"><table class="stack">
-      <thead><tr><th>Acción</th><th>Total</th><th>Por 90</th></tr></thead>
-      <tbody id="p90"></tbody>
-    </table></div>
+  <div class="g2">
+    <div class="chart">
+      <h3>Real frente a esperado</h3>
+      <p class="sub">Barra fina: real. Banda gris y línea: esperado.</p>
+      <svg viewBox="0 0 380 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Real frente a esperado" font-family="Inter,system-ui,Arial,sans-serif"><text x="0" y="30" font-size="14" font-weight="600" fill="#141A21">Goles</text><rect x="110" y="16" width="250" height="22" fill="#E4DFD5" opacity=".55"/><rect x="110" y="16" width="149.0" height="22" fill="#C9D3DC"/><line x1="259.0" y1="11" x2="259.0" y2="43" stroke="#0F1E2E" stroke-width="2"/><text x="110" y="58" font-size="12" fill="#5E6B78">Real 0 · esperado 1,49</text><text x="0" y="94" font-size="14" font-weight="600" fill="#141A21">Asistencias</text><rect x="110" y="80" width="250" height="22" fill="#E4DFD5" opacity=".55"/><rect x="110" y="80" width="108.0" height="22" fill="#C9D3DC"/><rect x="110" y="86" width="200.0" height="10" fill="#2E6B6B"/><line x1="218.0" y1="75" x2="218.0" y2="107" stroke="#0F1E2E" stroke-width="2"/><text x="110" y="122" font-size="12" fill="#5E6B78">Real 2 · esperado 1,08</text><text x="110.0" y="156" text-anchor="middle" font-size="11" fill="#5E6B78">0</text><text x="210.0" y="156" text-anchor="middle" font-size="11" fill="#5E6B78">1</text><text x="310.0" y="156" text-anchor="middle" font-size="11" fill="#5E6B78">2</text></svg>
+    </div>
+    <div>
+      <h3>Lectura</h3>
+      <p style="font-size:9.5pt;margin-top:8px">Ha dado más asistencias de las esperadas (2 frente a 1,08 xA), pero no ha convertido ninguna de las ocasiones que suman 1,49 xG. Con 16 tiros, la muestra es corta: la diferencia puede deberse en parte al azar.</p>
+    </div>
   </div>
-</div></section>
+  <div class="pf"><span>Ninety Analytics · Informe NA-001</span><span>3</span></div>
+</div>
 
-<section class="band panel"><div class="in two">
-  <div>
-    <h2>Cómo remata</h2>
-    <p class="note">Sus 16 tiros en LaLiga 2026/27. Solo el 25% fue a puerta.</p>
-    <div class="bars" id="shots"></div>
+<!-- 4 · Remate, balón y regularidad -->
+<div class="page">
+  <div class="ph"><span class="logo"><i>90</i>Ninety Analytics</span><span>Isi Palazón · Remate y regularidad</span></div>
+  <span class="eb">03 · Remate, balón y regularidad</span>
+  <h2>Mucho tiro lejano, buen pase, presencia fija.</h2>
+  <p class="sub">Detalle de sus 16 tiros, acierto con balón y minutos en los últimos partidos.</p>
+  <div class="g2 blk">
+    <div>
+      <h3>Cómo remata</h3>
+      <div class="donuts">
+        <div class="chart"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="tiros" font-family="Inter,system-ui,Arial,sans-serif"><circle cx="100.0" cy="100.0" r="68.0" fill="none" stroke="#B65F43" stroke-width="26.0" stroke-dasharray="267.0 160.2" stroke-dashoffset="0.0" transform="rotate(-90 100.0 100.0)"/><circle cx="100.0" cy="100.0" r="68.0" fill="none" stroke="#0F1E2E" stroke-width="26.0" stroke-dasharray="160.2 267.0" stroke-dashoffset="-267.0" transform="rotate(-90 100.0 100.0)"/><text x="100.0" y="102.0" text-anchor="middle" font-size="34" font-weight="600" fill="#141A21" font-family="Source Serif 4,Georgia,serif">16</text><text x="100.0" y="124" text-anchor="middle" font-size="12" fill="#5E6B78">tiros</text></svg></div>
+        <div class="k"><div><i style="background:#B65F43"></i>Fuera del área · 10</div><div style="margin-top:6px"><i style="background:#0F1E2E"></i>Dentro del área · 6</div></div>
+        <div class="chart"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="tiros" font-family="Inter,system-ui,Arial,sans-serif"><circle cx="100.0" cy="100.0" r="68.0" fill="none" stroke="#2E6B6B" stroke-width="26.0" stroke-dasharray="106.8 320.4" stroke-dashoffset="0.0" transform="rotate(-90 100.0 100.0)"/><circle cx="100.0" cy="100.0" r="68.0" fill="none" stroke="#C9D3DC" stroke-width="26.0" stroke-dasharray="320.4 106.8" stroke-dashoffset="-106.8" transform="rotate(-90 100.0 100.0)"/><text x="100.0" y="102.0" text-anchor="middle" font-size="34" font-weight="600" fill="#141A21" font-family="Source Serif 4,Georgia,serif">16</text><text x="100.0" y="124" text-anchor="middle" font-size="12" fill="#5E6B78">tiros</text></svg></div>
+        <div class="k"><div><i style="background:#2E6B6B"></i>A puerta · 4</div><div style="margin-top:6px"><i style="background:#C9D3DC"></i>Fuera o bloqueados · 12</div></div>
+      </div>
+      <p class="cap">14 de los 16 tiros, con la izquierda; 2 de cabeza.</p>
+    </div>
+    <div class="chart">
+      <h3>Acierto con balón</h3>
+      <p class="sub">Porcentaje de acciones completadas.</p>
+      <svg viewBox="0 0 340 184" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Porcentaje de acierto" font-family="Inter,system-ui,Arial,sans-serif"><text x="0" y="18" font-size="13" fill="#141A21">Pases</text><rect x="130" y="8" width="150" height="12" fill="#E4DFD5" opacity=".6"/><rect x="130" y="8" width="120.8" height="12" fill="#2E6B6B"/><text x="340" y="18" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">80,5 %</text><text x="0" y="48" font-size="13" fill="#141A21">Regates</text><rect x="130" y="38" width="150" height="12" fill="#E4DFD5" opacity=".6"/><rect x="130" y="38" width="100.0" height="12" fill="#2E6B6B"/><text x="340" y="48" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">66,7 %</text><text x="0" y="78" font-size="13" fill="#141A21">Pases largos</text><rect x="130" y="68" width="150" height="12" fill="#E4DFD5" opacity=".6"/><rect x="130" y="68" width="97.0" height="12" fill="#2E6B6B"/><text x="340" y="78" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">64,7 %</text><text x="0" y="108" font-size="13" fill="#141A21">Duelos</text><rect x="130" y="98" width="150" height="12" fill="#E4DFD5" opacity=".6"/><rect x="130" y="98" width="77.2" height="12" fill="#5E6B78"/><text x="340" y="108" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">51,5 %</text><text x="0" y="138" font-size="13" fill="#141A21">Duelos aéreos</text><rect x="130" y="128" width="150" height="12" fill="#E4DFD5" opacity=".6"/><rect x="130" y="128" width="53.5" height="12" fill="#B65F43"/><text x="340" y="138" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">35,7 %</text><text x="0" y="168" font-size="13" fill="#141A21">Centros</text><rect x="130" y="158" width="150" height="12" fill="#E4DFD5" opacity=".6"/><rect x="130" y="158" width="34.6" height="12" fill="#B65F43"/><text x="340" y="168" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">23,1 %</text></svg>
+      <p style="font-size:9pt;margin-top:12px">Pase fiable (80,5 %) y buen acierto en el regate, aunque lo intenta poco. El centro (23,1 %) es su acción menos eficaz.</p>
+    </div>
   </div>
-  <div>
-    <h2>Con el balón</h2>
-    <div class="bars" id="ball"></div>
-    <p class="note" style="margin-top:12px">Porcentaje de acierto en cada acción.</p>
+  <div class="g2">
+    <div class="chart">
+      <h3>Minutos en los últimos 6 partidos</h3>
+      <svg viewBox="0 0 330 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minutos por partido" font-family="Inter,system-ui,Arial,sans-serif"><line x1="0" y1="94.0" x2="330" y2="94.0" stroke="#E4DFD5" stroke-dasharray="3 3"/><text x="330" y="90.0" text-anchor="end" font-size="10.5" fill="#5E6B78">45′</text><line x1="0" y1="18.0" x2="330" y2="18.0" stroke="#E4DFD5" stroke-dasharray="0"/><text x="330" y="14.0" text-anchor="end" font-size="10.5" fill="#5E6B78">90′</text><rect x="14.8" y="46.7" width="25.3" height="123.3" fill="#0F1E2E"/><text x="27.5" y="61.7" text-anchor="middle" font-size="11" fill="#fff">73</text><circle cx="27.5" cy="35.7" r="8" fill="#A9874F"/><text x="27.5" y="39.2" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">A</text><text x="27.5" y="186" text-anchor="middle" font-size="11.5" font-weight="600" fill="#141A21">BET</text><text x="27.5" y="201" text-anchor="middle" font-size="10.5" fill="#5E6B78">28 nov</text><rect x="69.8" y="94.0" width="25.3" height="76.0" fill="#0F1E2E"/><text x="82.5" y="109.0" text-anchor="middle" font-size="11" fill="#fff">45</text><circle cx="82.5" cy="83.0" r="8" fill="#A9874F"/><text x="82.5" y="86.5" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">A</text><text x="82.5" y="186" text-anchor="middle" font-size="11.5" font-weight="600" fill="#141A21">EUR</text><text x="82.5" y="201" text-anchor="middle" font-size="10.5" fill="#5E6B78">1 dic</text><rect x="124.8" y="26.4" width="25.3" height="143.6" fill="#0F1E2E"/><text x="137.5" y="41.4" text-anchor="middle" font-size="11" fill="#fff">85</text><text x="137.5" y="186" text-anchor="middle" font-size="11.5" font-weight="600" fill="#141A21">LEV</text><text x="137.5" y="201" text-anchor="middle" font-size="10.5" fill="#5E6B78">5 dic</text><rect x="179.8" y="60.2" width="25.3" height="109.8" fill="#0F1E2E"/><text x="192.5" y="75.2" text-anchor="middle" font-size="11" fill="#fff">65</text><text x="192.5" y="186" text-anchor="middle" font-size="11.5" font-weight="600" fill="#141A21">ATH</text><text x="192.5" y="201" text-anchor="middle" font-size="10.5" fill="#5E6B78">9 dic</text><rect x="234.8" y="53.5" width="25.3" height="116.5" fill="#0F1E2E"/><text x="247.5" y="68.5" text-anchor="middle" font-size="11" fill="#fff">69</text><text x="247.5" y="186" text-anchor="middle" font-size="11.5" font-weight="600" fill="#141A21">VIL</text><text x="247.5" y="201" text-anchor="middle" font-size="10.5" fill="#5E6B78">12 dic</text><rect x="289.9" y="38.3" width="25.3" height="131.7" fill="#0F1E2E"/><text x="302.5" y="53.3" text-anchor="middle" font-size="11" fill="#fff">78</text><circle cx="302.5" cy="27.3" r="8" fill="#A9874F"/><text x="302.5" y="30.8" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">A</text><text x="302.5" y="186" text-anchor="middle" font-size="11.5" font-weight="600" fill="#141A21">MAL</text><text x="302.5" y="201" text-anchor="middle" font-size="10.5" fill="#5E6B78">20 dic</text></svg>
+      <p class="cap">A = asistencia. Liga y Copa del Rey.</p>
+    </div>
+    <div>
+      <h3>Partidos recientes</h3>
+      <table><thead><tr><th>Fecha</th><th>Rival</th><th>Resultado</th><th class="n">Min.</th></tr></thead><tbody>
+        <tr><td>20 dic</td><td>Málaga</td><td>Victoria 3-2</td><td class="n">78</td></tr>
+        <tr><td>12 dic</td><td>Villarreal</td><td>Derrota 2-0</td><td class="n">69</td></tr>
+        <tr><td>9 dic</td><td>Athletic Club</td><td>Derrota 0-5</td><td class="n">65</td></tr>
+        <tr><td>5 dic</td><td>Levante</td><td>Victoria 2-1</td><td class="n">85</td></tr>
+        <tr><td>1 dic</td><td>CE Europa (Copa)</td><td>Empate 4-4</td><td class="n">45</td></tr>
+        <tr><td>28 nov</td><td>Real Betis</td><td>Victoria 0-1</td><td class="n">73</td></tr>
+      </tbody></table>
+    </div>
   </div>
-</div></section>
+  <div class="pf"><span>Ninety Analytics · Informe NA-001</span><span>4</span></div>
+</div>
 
-<section class="band"><div class="in two">
-  <div>
-    <h2>Fortalezas</h2>
-    <ul class="list plus">
-      <li><b>Crea ocasiones</b>12 oportunidades creadas, 5 de ellas ocasiones claras, y 32 pases que rompen líneas. Percentil 68 en oportunidades creadas.</li>
-      <li><b>Trabaja sin balón</b>27 recuperaciones y 22 acciones defensivas. Percentil 70 en acciones defensivas entre mediapuntas y extremos.</li>
-      <li><b>Gana duelos por arriba pese a medir 169 cm</b>Percentil 74 en duelos aéreos ganados para su posición.</li>
-      <li><b>Provoca faltas</b>16 faltas recibidas, unas 2,2 por partido completo.</li>
-    </ul>
+<!-- 5 · Valoración -->
+<div class="page">
+  <div class="ph"><span class="logo"><i>90</i>Ninety Analytics</span><span>Isi Palazón · Valoración</span></div>
+  <span class="eb">04 · Valoración y encaje</span>
+  <h2>Qué aporta y dónde encaja.</h2>
+  <p class="sub">Conclusiones a partir de los datos anteriores.</p>
+  <div class="g2 blk">
+    <div><h3>Fortalezas</h3><ul class="list plus">
+      <li><b>Crea ocasiones</b>12 oportunidades creadas (5 claras) y 32 pases que rompen líneas. Percentil 68.</li>
+      <li><b>Trabaja sin balón</b>27 recuperaciones y 22 acciones defensivas. Percentil 70.</li>
+      <li><b>Gana por arriba pese a medir 169 cm</b>Percentil 74 en duelos aéreos de su posición.</li>
+      <li><b>Provoca faltas</b>16 recibidas, unas 2,2 por partido completo.</li>
+    </ul></div>
+    <div><h3>Aspectos a mejorar</h3><ul class="list minus">
+      <li><b>Definición</b>0 goles con 1,49 xG y 4 tiros a puerta de 16. Percentil 24.</li>
+      <li><b>Selección de tiro</b>10 de sus 16 tiros, desde fuera del área.</li>
+      <li><b>Centros</b>Acierta el 23,1 % (6 de 26).</li>
+      <li><b>Volumen de regate</b>4 regates completados en 650 minutos.</li>
+    </ul></div>
   </div>
-  <div>
-    <h2>Aspectos a mejorar</h2>
-    <ul class="list minus">
-      <li><b>Definición</b>0 goles con 1,49 xG y 4 tiros a puerta de 16. Percentil 24 en goles.</li>
-      <li><b>Tiros de lejos</b>10 de sus 16 tiros fueron desde fuera del área.</li>
-      <li><b>Centros</b>Acierta el 23,1% de sus centros (6 de 26).</li>
-      <li><b>Regate</b>Pocos intentos: 4 regates exitosos en 650 minutos, aunque con buen acierto (66,7%).</li>
-    </ul>
+  <div class="blk">
+    <h3>Encaje por tipo de equipo</h3>
+    <div class="fit">
+      <div class="hi"><b>Alto</b>Equipos de presión alta con mediapunta o interiores que valoran el trabajo defensivo de sus atacantes.</div>
+      <div class="md"><b>Medio</b>Equipos de posesión que le pidan llegada al área: tendría que mejorar su eficacia de cara a puerta.</div>
+      <div class="lo"><b>Bajo</b>Equipos que buscan un extremo puro de regate y centro: no es su perfil principal.</div>
+    </div>
   </div>
-</div></section>
-
-<section class="band panel"><div class="in">
-  <h2>En qué equipo encaja</h2>
-  <div class="fit">
-    <div><b>Encaje alto</b><p>Equipos de presión alta que juegan con mediapunta o interiores, y que valoran el trabajo sin balón de sus atacantes.</p></div>
-    <div><b>Encaje medio</b><p>Equipos de posesión que le pidan llegada al área: tendría que mejorar su eficacia de cara a puerta.</p></div>
-    <div><b>Encaje bajo</b><p>Equipos que buscan un extremo puro de regate y centro: no es su perfil principal.</p></div>
+  <div class="blk">
+    <h3>Metodología</h3>
+    <div class="method">
+      <div><b>Fuente</b>Datos públicos de FotMob, consultados el 22-12-2026.</div>
+      <div><b>Muestra</b>650 minutos en 12 partidos de LaLiga 2026/27.</div>
+      <div><b>Comparación</b>Mediapuntas y extremos de la misma competición.</div>
+      <div><b>Cálculos</b>Valores por 90 minutos a partir de los totales publicados.</div>
+    </div>
   </div>
-</div></section>
-
-<section class="band"><div class="in">
-  <h2>Partidos recientes</h2>
-  <p class="note">Últimos 6 partidos según FotMob. En un informe completo, cada fila enlaza al vídeo de sus acciones.</p>
-  <div class="scroll"><table class="stack">
-    <thead><tr><th>Fecha</th><th>Competición</th><th>Rival</th><th>Resultado</th><th>Minutos</th><th>Aportación</th></tr></thead>
-    <tbody id="games"></tbody>
-  </table></div>
-</div></section>
-
-<section class="band panel"><div class="in">
-  <h2>Cómo se ha hecho este informe</h2>
-  <div class="method">
-    <div><b>Fuente</b>Datos públicos de FotMob, consultados el 22-12-2026</div>
-    <div><b>Muestra</b>650 minutos en 12 partidos de LaLiga 2026/27</div>
-    <div><b>Comparación</b>Centrocampistas ofensivos y extremos</div>
-    <div><b>Cálculos</b>Valores por 90 minutos a partir de los totales</div>
-  </div>
-</div></section>
-<footer class="band" style="padding-block:24px"><div class="in">
-  <p class="note">Informe de muestra elaborado de forma independiente con datos públicos de FotMob (fotmob.com), consultados el 22 de diciembre de 2026, solo para mostrar el formato. No tiene relación con el jugador, su club ni su representante. Los datos por 90 minutos son cálculos propios a partir de los totales publicados. La temporada está en curso y las cifras cambiarán.</p>
-</div></footer>
-<div class="band endbar" style="padding-block:18px"><div class="in"><span class="blogo"><i>90</i>Ninety Analytics</span><span><a href="/informe/Ninety_Analytics_informe_muestra.pdf" style="color:#ffd83d">Descargar en PDF</a> · <a href="/" style="color:#ffd83d">Volver a la web</a> · contacto@ninetyanalytics.com</span></div></div>
-
-<script>
-{
-const $=i=>document.getElementById(i);
-const col=p=>p>=65?'#1f9d63':p>=40?'#e0a100':'#9aa7a0';
-const bars=(id,rows,fmt)=>$(id).innerHTML=rows.map(([n,v,w,c])=>`<div class="bar"><span>${n}</span><div class="t"><i style="width:${w}%;background:${c}"></i></div><b>${fmt(v)}</b></div>`).join('');
-const pct=[['Duelos aéreos ganados',74],['Acciones defensivas',70],['Oportunidades creadas',68],['Toques',52],['Tiros intentados',50],['Goles',24]];
-bars('pct',pct.map(([n,p])=>[n,p,p,col(p)]),v=>'P'+v);
-const tot=[['Oportunidades creadas',12],['Ocasiones claras creadas',5],['Pases que rompen líneas',32],['Tiros',16],['Toques en el área rival',11],['Regates exitosos',4],['Duelos ganados',34],['Recuperaciones',27],['Acciones defensivas',22],['Faltas recibidas',16],['Pérdidas de balón',7]];
-const f=n=>n.toFixed(2).replace('.',',');
-$('p90').innerHTML=tot.map(([n,v])=>`<tr><td>${n}</td><td class="n">${v}</td><td class="n">${f(v*90/650)}</td></tr>`).join('');
-const sh=[['Fuera del área',10],['Dentro del área',6],['Pie izquierdo',14],['De cabeza',2],['En jugada',11],['Contraataque',2],['Balón parado',2]];
-bars('shots',sh.map(([n,v])=>[n,v,v/16*100,'var(--pitch)']),v=>v);
-const ball=[['Pases completados',80.5],['Pases largos',64.7],['Regates',66.7],['Duelos ganados',51.5],['Duelos aéreos',35.7],['Centros',23.1]];
-bars('ball',ball.map(([n,v])=>[n,v,v,'#1f9d63']),v=>String(v).replace('.',',')+'%');
-const games=[['20 dic','LaLiga','Málaga','Victoria 3-2','78','1 asistencia'],['12 dic','LaLiga','Villarreal','Derrota 2-0','69',''],['9 dic','LaLiga','Athletic Club','Derrota 0-5','65',''],['5 dic','LaLiga','Levante','Victoria 2-1','85',''],['1 dic','Copa del Rey','CE Europa','Empate 4-4','45','1 asistencia'],['28 nov','LaLiga','Real Betis','Victoria 0-1','73','1 asistencia']];
-$('games').innerHTML=games.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
-}
-</script>
+  <p class="disc">Informe de muestra elaborado de forma independiente con datos públicos de FotMob (fotmob.com), solo para mostrar el formato. No tiene relación con el jugador, su club ni su representante. La temporada está en curso y las cifras cambiarán. En un informe completo se incluyen además los clips de vídeo de cada conclusión.</p>
+  <div class="pf"><span>Ninety Analytics · contacto@ninetyanalytics.com</span><span>5</span></div>
+</div>
 </body>
 </html>
