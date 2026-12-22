@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe de muestra · Ninety Analytics</title>
+<meta name="description" content="Ejemplo de informe de rendimiento de un futbolista hecho con datos públicos.">
+<meta property="og:title" content="Informe de muestra · Ninety Analytics">
+<meta property="og:description" content="Ejemplo de informe de rendimiento de un futbolista hecho con datos públicos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ninetyanalytics.com/informe/">
+<link rel="canonical" href="https://ninetyanalytics.com/informe/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23ffd83d%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2232%22 text-anchor=%22middle%22 fill=%22%230a3f29%22%3E90%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a14);--ink:light-dark(#0c1f17,#ecf5f0);--g:light-dark(#506259,#9fb7ab);--l:light-dark(#dde7e2,#1f3a2f);--pitch:#0f5a3a;--y:#ffd83d;--p:light-dark(#f3f7f5,#102419)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0 0 .45em}
+h1{font-size:clamp(38px,5.6vw,60px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:22px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}
+.top{background:var(--pitch);color:#fff}
+.tag{display:inline-block;background:var(--y);color:#2b2300;font-weight:600;border-radius:6px;padding:3px 10px;font-size:13.5px;margin-bottom:14px}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);align-items:end}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.facts div{border-top:2px solid rgba(255,255,255,.35);padding-top:6px}
+.facts span{display:block;font-size:13.5px;color:#bfe0cf}.facts b{font-size:17px}
+.verdict{background:rgba(0,0,0,.2);border-left:5px solid var(--y);padding:16px 18px;margin-top:22px}
+.verdict p{margin:0;color:#e6f4ec;font-size:17px}
+@media(max-width:780px){.head{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.kpis div{border-top:3px solid var(--y);padding-top:8px}
+.kpis b{display:block;font:800 40px/1 "Saira Condensed"}
+.kpis span{font-size:13.5px;color:#bfe0cf}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:10px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14.5px}
+.bar .t{height:16px;background:var(--l);border-radius:8px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:8px}
+.bar b{text-align:right;white-space:nowrap}
+.note{font-size:13.5px;color:var(--g)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--l)}
+th{font-weight:600;color:var(--g)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.list li{padding:12px 14px;border:1.5px solid var(--l);background:var(--bg)}
+.list li b{display:block}
+.plus li{border-left:5px solid #1f9d63}
+.minus li{border-left:5px solid #e0a100}
+.panel{background:var(--p)}
+.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+.fit div{border:1.5px solid var(--l);border-radius:12px;padding:16px;background:var(--bg)}
+.fit b{font-family:"Saira Condensed";font-size:26px;color:var(--pitch)}
+:root[data-theme=dark] .fit b{color:var(--y)}
+@media(max-width:760px){.fit{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--l)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--g)}.stack td:empty{display:none}}
+.brand{background:#0a3f29;color:#fff;padding:14px max(5vw,16px)}
+.brand .in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.blogo{font:800 24px "Saira Condensed",sans-serif;display:flex;gap:8px;align-items:center}
+.blogo i{font-style:normal;background:var(--y);color:#2b2300;border-radius:6px;padding:0 6px;font-size:19px}
+.bmeta{font-size:13px;color:#b9d9c8;text-align:right}
+.method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px}
+.method div{border-top:3px solid var(--pitch);padding-top:8px;font-size:14.5px}
+.method b{display:block}
+@media(max-width:760px){.method{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.endbar{background:#0a3f29;color:#d4ebdf}
+.endbar .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+@media print{.endbar a{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}section,.list li,.fit div,tr{break-inside:avoid}h2{break-after:avoid}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="brand"><div class="in"><a href="/" class="blogo" style="color:#fff;text-decoration:none"><i>90</i>Ninety Analytics</a><span class="bmeta">Informe de rendimiento de jugador · Ref. NA-001<br>Diciembre de 2026</span></div></div>
+<header class="band top"><div class="in">
+  <span class="tag">Informe de muestra · datos públicos de FotMob a 22 de diciembre de 2026</span>
+  <div class="head">
+    <div>
+      <h1>Isi Palazón: mediapunta zurdo que crea ocasiones y trabaja sin balón. Le falta el gol.</h1>
+    </div>
+    <div class="facts">
+      <div><span>Club</span><b>Rayo Vallecano</b></div>
+      <div><span>Edad</span><b>31 años (27-12-1994)</b></div>
+      <div><span>Posición</span><b>Mediocentro ofensivo</b></div>
+      <div><span>También</span><b>Mediocentro, delantero</b></div>
+      <div><span>Pie · altura</span><b>Izquierdo · 169 cm</b></div>
+      <div><span>Contrato</span><b>Hasta 30-06-2028</b></div>
+    </div>
+  </div>
+  <div class="kpis">
+    <div><b>650</b><span>minutos en LaLiga 2026/27</span></div>
+    <div><b>12 · 8</b><span>partidos · de titular</span></div>
+    <div><b>2</b><span>asistencias (1,08 xA)</span></div>
+    <div><b>0</b><span>goles (1,49 xG)</span></div>
+  </div>
+  <div class="verdict"><p><b>Resumen:</b> en lo que va de LaLiga 2026/27 está por encima de la mayoría de mediapuntas y extremos en ocasiones creadas, acciones defensivas y duelos aéreos, pero por debajo en goles: no ha marcado pese a generar 1,49 goles esperados. Viene de su mejor tramo: 3 asistencias en sus últimos 6 partidos entre Liga y Copa. Perfil útil para equipos que presionan arriba y buscan un enlace zurdo entre líneas.</p></div>
+</div></header>
+
+<section class="band"><div class="in two">
+  <div>
+    <h2>Cómo se compara</h2>
+    <p class="note">Percentil frente a otros centrocampistas ofensivos y extremos, según los «rasgos del jugador» de FotMob. 50 es la media.</p>
+    <div class="bars" id="pct"></div>
+    <p class="note" style="margin-top:12px">Verde: 65 o más · Amarillo: 40 a 64 · Gris: menos de 40</p>
+  </div>
+  <div>
+    <h2>Sus números por 90 minutos</h2>
+    <p class="note">Calculados sobre sus 650 minutos en LaLiga 2026/27. Muestra todavía corta: conviene revisarlos a final de temporada.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Acción</th><th>Total</th><th>Por 90</th></tr></thead>
+      <tbody id="p90"></tbody>
+    </table></div>
+  </div>
+</div></section>
+
+<section class="band panel"><div class="in two">
+  <div>
+    <h2>Cómo remata</h2>
+    <p class="note">Sus 16 tiros en LaLiga 2026/27. Solo el 25% fue a puerta.</p>
+    <div class="bars" id="shots"></div>
+  </div>
+  <div>
+    <h2>Con el balón</h2>
+    <div class="bars" id="ball"></div>
+    <p class="note" style="margin-top:12px">Porcentaje de acierto en cada acción.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="in two">
+  <div>
+    <h2>Fortalezas</h2>
+    <ul class="list plus">
+      <li><b>Crea ocasiones</b>12 oportunidades creadas, 5 de ellas ocasiones claras, y 32 pases que rompen líneas. Percentil 68 en oportunidades creadas.</li>
+      <li><b>Trabaja sin balón</b>27 recuperaciones y 22 acciones defensivas. Percentil 70 en acciones defensivas entre mediapuntas y extremos.</li>
+      <li><b>Gana duelos por arriba pese a medir 169 cm</b>Percentil 74 en duelos aéreos ganados para su posición.</li>
+      <li><b>Provoca faltas</b>16 faltas recibidas, unas 2,2 por partido completo.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Aspectos a mejorar</h2>
+    <ul class="list minus">
+      <li><b>Definición</b>0 goles con 1,49 xG y 4 tiros a puerta de 16. Percentil 24 en goles.</li>
+      <li><b>Tiros de lejos</b>10 de sus 16 tiros fueron desde fuera del área.</li>
+      <li><b>Centros</b>Acierta el 23,1% de sus centros (6 de 26).</li>
+      <li><b>Regate</b>Pocos intentos: 4 regates exitosos en 650 minutos, aunque con buen acierto (66,7%).</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band panel"><div class="in">
+  <h2>En qué equipo encaja</h2>
+  <div class="fit">
+    <div><b>Encaje alto</b><p>Equipos de presión alta que juegan con mediapunta o interiores, y que valoran el trabajo sin balón de sus atacantes.</p></div>
+    <div><b>Encaje medio</b><p>Equipos de posesión que le pidan llegada al área: tendría que mejorar su eficacia de cara a puerta.</p></div>
+    <div><b>Encaje bajo</b><p>Equipos que buscan un extremo puro de regate y centro: no es su perfil principal.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Partidos recientes</h2>
+  <p class="note">Últimos 6 partidos según FotMob. En un informe completo, cada fila enlaza al vídeo de sus acciones.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Fecha</th><th>Competición</th><th>Rival</th><th>Resultado</th><th>Minutos</th><th>Aportación</th></tr></thead>
+    <tbody id="games"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band panel"><div class="in">
+  <h2>Cómo se ha hecho este informe</h2>
+  <div class="method">
+    <div><b>Fuente</b>Datos públicos de FotMob, consultados el 22-12-2026</div>
+    <div><b>Muestra</b>650 minutos en 12 partidos de LaLiga 2026/27</div>
+    <div><b>Comparación</b>Centrocampistas ofensivos y extremos</div>
+    <div><b>Cálculos</b>Valores por 90 minutos a partir de los totales</div>
+  </div>
+</div></section>
+<footer class="band" style="padding-block:24px"><div class="in">
+  <p class="note">Informe de muestra elaborado de forma independiente con datos públicos de FotMob (fotmob.com), consultados el 22 de diciembre de 2026, solo para mostrar el formato. No tiene relación con el jugador, su club ni su representante. Los datos por 90 minutos son cálculos propios a partir de los totales publicados. La temporada está en curso y las cifras cambiarán.</p>
+</div></footer>
+<div class="band endbar" style="padding-block:18px"><div class="in"><span class="blogo"><i>90</i>Ninety Analytics</span><span><a href="/informe/Ninety_Analytics_informe_muestra.pdf" style="color:#ffd83d">Descargar en PDF</a> · <a href="/" style="color:#ffd83d">Volver a la web</a> · ninetyanalytics.football@gmail.com</span></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const col=p=>p>=65?'#1f9d63':p>=40?'#e0a100':'#9aa7a0';
+const bars=(id,rows,fmt)=>$(id).innerHTML=rows.map(([n,v,w,c])=>`<div class="bar"><span>${n}</span><div class="t"><i style="width:${w}%;background:${c}"></i></div><b>${fmt(v)}</b></div>`).join('');
+const pct=[['Duelos aéreos ganados',74],['Acciones defensivas',70],['Oportunidades creadas',68],['Toques',52],['Tiros intentados',50],['Goles',24]];
+bars('pct',pct.map(([n,p])=>[n,p,p,col(p)]),v=>'P'+v);
+const tot=[['Oportunidades creadas',12],['Ocasiones claras creadas',5],['Pases que rompen líneas',32],['Tiros',16],['Toques en el área rival',11],['Regates exitosos',4],['Duelos ganados',34],['Recuperaciones',27],['Acciones defensivas',22],['Faltas recibidas',16],['Pérdidas de balón',7]];
+const f=n=>n.toFixed(2).replace('.',',');
+$('p90').innerHTML=tot.map(([n,v])=>`<tr><td>${n}</td><td class="n">${v}</td><td class="n">${f(v*90/650)}</td></tr>`).join('');
+const sh=[['Fuera del área',10],['Dentro del área',6],['Pie izquierdo',14],['De cabeza',2],['En jugada',11],['Contraataque',2],['Balón parado',2]];
+bars('shots',sh.map(([n,v])=>[n,v,v/16*100,'var(--pitch)']),v=>v);
+const ball=[['Pases completados',80.5],['Pases largos',64.7],['Regates',66.7],['Duelos ganados',51.5],['Duelos aéreos',35.7],['Centros',23.1]];
+bars('ball',ball.map(([n,v])=>[n,v,v,'#1f9d63']),v=>String(v).replace('.',',')+'%');
+const games=[['20 dic','LaLiga','Málaga','Victoria 3-2','78','1 asistencia'],['12 dic','LaLiga','Villarreal','Derrota 2-0','69',''],['9 dic','LaLiga','Athletic Club','Derrota 0-5','65',''],['5 dic','LaLiga','Levante','Victoria 2-1','85',''],['1 dic','Copa del Rey','CE Europa','Empate 4-4','45','1 asistencia'],['28 nov','LaLiga','Real Betis','Victoria 0-1','73','1 asistencia']];
+$('games').innerHTML=games.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+}
+</script>
+</body>
+</html>
