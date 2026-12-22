@@ -4,81 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Metodología · Ninety Analytics</title>
-<meta name="description" content="Cómo elaboramos los informes de rendimiento: fuentes de datos, normalización por 90 minutos, percentiles por posición y revisión de vídeo.">
+<meta name="description" content="Cómo trabajamos: fuentes de datos, normalización por 90 minutos, percentiles por posición, revisión de vídeo y límites del análisis.">
 <meta property="og:title" content="Metodología · Ninety Analytics">
-<meta property="og:description" content="Cómo elaboramos los informes de rendimiento: fuentes de datos, normalización por 90 minutos, percentiles por posición y revisión de vídeo.">
+<meta property="og:description" content="Cómo trabajamos: fuentes de datos, normalización por 90 minutos, percentiles por posición, revisión de vídeo y límites del análisis.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ninetyanalytics.com/metodologia/">
 <meta property="og:image" content="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=70&auto=format&fit=crop">
-<meta name="theme-color" content="#0e3b2a">
+<meta name="theme-color" content="#0F1E2E">
 <link rel="canonical" href="https://ninetyanalytics.com/metodologia/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%230e3b2a%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2228%22 text-anchor=%22middle%22 fill=%22%23f2c230%22%3E90%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%230F1E2E%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Georgia%22 font-weight=%22bold%22 font-size=%2226%22 text-anchor=%22middle%22 fill=%22%23C7AA77%22%3E90%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span>Análisis de rendimiento para agentes y agencias de representación</span><span class="hide-s"><a href="mailto:contacto@ninetyanalytics.com">contacto@ninetyanalytics.com</a></span></div></div>
+<div class="topbar"><div class="wrap"><span>Análisis de rendimiento · Agencias, jugadores y clubes</span><span class="hide-s"><a href="mailto:contacto@ninetyanalytics.com">contacto@ninetyanalytics.com</a></span></div></div>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="/" aria-label="Ninety Analytics, inicio"><span class="mk">90</span><span class="nm">Ninety Analytics<small>Football performance reports</small></span></a>
+  <a class="brand" href="/" aria-label="Ninety Analytics, inicio"><span class="mk">90</span><span class="nm">Ninety Analytics<small>Football performance</small></span></a>
   <nav class="menu" id="menu" aria-label="Principal"><a href="/servicios/">Servicios</a><a href="/metodologia/" aria-current="page">Metodología</a><a href="/informe/">Informe de muestra</a><a href="/analisis/">Análisis</a><a href="/tarifas/">Tarifas</a></nav>
-  <a class="btn" href="/#contacto">Solicitar informe</a>
+  <a class="btn" href="/#contacto">Contactar</a>
   <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 <main>
 <div class="phead"><div class="wrap">
   <div class="crumbs"><a href="/">Inicio</a> / Metodología</div>
-  <h1>Cómo hacemos un informe</h1>
-  <p class="lede">Un informe solo es útil si el club puede comprobarlo. Por eso explicamos de dónde sale cada número y cómo lo interpretamos.</p>
+  <span class="eyebrow">Metodología</span>
+  <h1>Cómo hacemos un análisis.</h1>
+  <p class="lede">Un análisis solo es útil si quien lo recibe puede comprobarlo. Por eso explicamos de dónde sale cada número y cómo lo interpretamos.</p>
 </div></div>
-<div class="banner"><img src="https://images.unsplash.com/photo-1556056504-5c7696c4c28d?w=2000&q=70&auto=format&fit=crop" alt="Vista cenital de un campo de fútbol iluminado" width="2000" height="700"></div>
 
-<section><div class="wrap aside-grid">
+<section><div class="wrap layout">
   <div class="prose">
-    <h2 id="fuentes" style="margin-top:0">1. Fuentes</h2>
-    <p>Trabajamos con estadísticas públicas de la competición y, cuando el agente tiene acceso, con datos de proveedores especializados. Cada informe indica la fuente y la fecha de extracción de los datos.</p>
-    <p>En categorías sin cobertura estadística, registramos nosotros mismos las acciones a partir del vídeo de partidos completos. En ese caso el informe lo indica de forma expresa y reduce el número de métricas a las que se pueden medir con fiabilidad.</p>
+    <h2 id="fuentes">1. Fuentes</h2>
+    <p>Trabajamos con estadísticas públicas de la competición y, cuando el cliente tiene acceso, con datos de proveedores especializados. Cada documento indica la fuente y la fecha de consulta.</p>
+    <p>En categorías sin cobertura estadística registramos nosotros las acciones a partir del vídeo de partidos completos. En ese caso el documento lo indica y se limita a las métricas que se pueden medir con fiabilidad.</p>
 
     <h2 id="p90">2. Datos por 90 minutos</h2>
     <p>Un jugador con 1.800 minutos y otro con 600 no se pueden comparar en totales. Convertimos cada métrica a su valor por 90 minutos:</p>
     <blockquote>valor por 90 = total de la temporada × 90 ÷ minutos jugados</blockquote>
-    <p>Por debajo de unos 450 minutos las cifras por 90 son poco estables. Cuando el jugador está cerca de ese umbral lo señalamos y damos más peso al vídeo.</p>
+    <p>Por debajo de unos 450 minutos las cifras por 90 son poco estables. Cuando un jugador está cerca de ese umbral lo señalamos y damos más peso al vídeo.</p>
 
     <h2 id="percentiles">3. Percentiles por posición</h2>
-    <p>Comparamos al jugador solo con futbolistas de su misma posición y competición. Un percentil 74 en duelos aéreos significa que supera al 74&nbsp;% de los jugadores de ese grupo en esa métrica.</p>
-    <table class="dtable">
+    <p>Comparamos solo con futbolistas de la misma posición y competición. Un percentil 74 en duelos aéreos significa que el jugador supera al 74 % de su grupo en esa métrica.</p>
+    <div class="sheet" style="margin:24px 0 28px"><svg viewBox="0 0 520 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Percentiles por métrica" font-family="Inter,system-ui,Arial,sans-serif"><text x="0" y="21" font-size="13" fill="#141A21">Duelos aéreos</text><rect x="150" y="11" width="326" height="12" fill="#E4DFD5" opacity=".6"/><rect x="150" y="11" width="241.2" height="12" fill="#2E6B6B"/><text x="520" y="21" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">74</text><text x="0" y="55" font-size="13" fill="#141A21">Acciones defensivas</text><rect x="150" y="45" width="326" height="12" fill="#E4DFD5" opacity=".6"/><rect x="150" y="45" width="228.2" height="12" fill="#2E6B6B"/><text x="520" y="55" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">70</text><text x="0" y="89" font-size="13" fill="#141A21">Ocasiones creadas</text><rect x="150" y="79" width="326" height="12" fill="#E4DFD5" opacity=".6"/><rect x="150" y="79" width="221.7" height="12" fill="#2E6B6B"/><text x="520" y="89" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">68</text><text x="0" y="123" font-size="13" fill="#141A21">Toques</text><rect x="150" y="113" width="326" height="12" fill="#E4DFD5" opacity=".6"/><rect x="150" y="113" width="169.5" height="12" fill="#5E6B78"/><text x="520" y="123" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">52</text><text x="0" y="157" font-size="13" fill="#141A21">Tiros</text><rect x="150" y="147" width="326" height="12" fill="#E4DFD5" opacity=".6"/><rect x="150" y="147" width="163.0" height="12" fill="#5E6B78"/><text x="520" y="157" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">50</text><text x="0" y="191" font-size="13" fill="#141A21">Goles</text><rect x="150" y="181" width="326" height="12" fill="#E4DFD5" opacity=".6"/><rect x="150" y="181" width="78.2" height="12" fill="#B65F43"/><text x="520" y="191" text-anchor="end" font-size="13" font-weight="600" fill="#141A21">24</text><line x1="313.0" y1="0" x2="313.0" y2="210" stroke="#0F1E2E" stroke-dasharray="3 3"/><text x="313.0" y="226" text-anchor="middle" font-size="11" fill="#5E6B78">media de la posición (50)</text></svg></div>
+    <table class="dt">
       <thead><tr><th>Grupo de comparación</th><th>Posiciones incluidas</th></tr></thead>
       <tbody>
         <tr><td>Defensas centrales</td><td>Central</td></tr>
         <tr><td>Laterales</td><td>Lateral y carrilero</td></tr>
-        <tr><td>Centrocampistas</td><td>Pivote, interior</td></tr>
-        <tr><td>Ataque por dentro y por fuera</td><td>Mediapunta y extremo</td></tr>
-        <tr><td>Delanteros</td><td>Delantero centro, segundo punta</td></tr>
+        <tr><td>Centrocampistas</td><td>Pivote e interior</td></tr>
+        <tr><td>Ataque</td><td>Mediapunta y extremo</td></tr>
+        <tr><td>Delanteros</td><td>Delantero centro y segundo punta</td></tr>
       </tbody>
     </table>
-    <p>Lo explicamos con más detalle en <a href="/analisis/como-leer-un-percentil/">Cómo leer un percentil en un informe de jugador</a>.</p>
+    <p>Lo explicamos con más detalle en <a href="/analisis/como-leer-un-percentil/">Cómo leer un percentil</a>.</p>
 
-    <h2 id="video">4. Vídeo</h2>
-    <p>Los datos indican qué pasa; el vídeo explica por qué. Revisamos partidos completos para confirmar cada conclusión y seleccionamos las jugadas que mejor la muestran.</p>
+    <h2 id="esperado">4. Real frente a esperado</h2>
+    <p>Los goles esperados (xG) y las asistencias esperadas (xA) estiman cuántos goles y asistencias habría producido un jugador medio con las mismas ocasiones. Compararlos con los reales indica si un jugador está por encima o por debajo de lo que genera, aunque en muestras pequeñas la diferencia suele deberse al azar.</p>
 
-    <h2 id="limites">5. Límites</h2>
-    <p>Los datos de evento no recogen todo: los desmarques sin balón, la comunicación o la lectura defensiva se ven mejor en vídeo que en una tabla. Tampoco sustituyen al seguimiento en directo. Un informe nuestro es una herramienta para abrir la conversación con un club, no un veredicto.</p>
+    <h2 id="video">5. Vídeo</h2>
+    <p>Los datos dicen qué pasa; el vídeo explica por qué. Revisamos partidos completos para confirmar cada conclusión y seleccionamos las jugadas que mejor la muestran.</p>
+
+    <h2 id="limites">6. Límites</h2>
+    <p>Los datos de evento no lo recogen todo: los desmarques sin balón, la comunicación o la lectura defensiva se ven mejor en vídeo. Tampoco sustituyen al seguimiento en directo. Nuestros documentos son una herramienta para decidir mejor, no un veredicto.</p>
   </div>
   <aside><div class="box">
     <h4>En esta página</h4>
-    <a href="#fuentes">1. Fuentes</a><a href="#p90">2. Datos por 90 minutos</a><a href="#percentiles">3. Percentiles por posición</a><a href="#video">4. Vídeo</a><a href="#limites">5. Límites</a>
+    <a href="#fuentes">1. Fuentes</a><a href="#p90">2. Datos por 90 minutos</a><a href="#percentiles">3. Percentiles por posición</a><a href="#esperado">4. Real frente a esperado</a><a href="#video">5. Vídeo</a><a href="#limites">6. Límites</a>
   </div></aside>
 </div></section>
 </main>
-<footer><div class="wrap">
+<footer class="site"><div class="wrap">
   <div class="fgrid">
     <div>
-      <a class="brand" href="/"><span class="mk">90</span><span class="nm">Ninety Analytics<small>Football performance reports</small></span></a>
-      <p class="about">Informes de rendimiento de futbolistas para agentes y agencias de representación. Datos, vídeo y criterio para presentar a cada jugador ante los clubes.</p>
+      <a class="brand" href="/"><span class="mk">90</span><span class="nm">Ninety Analytics<small>Football performance</small></span></a>
+      <p class="about">Análisis de rendimiento independiente para agencias de representación, futbolistas y clubes. Datos, vídeo y criterio.</p>
     </div>
-    <div><h4>Servicio</h4><a href="/servicios/">Servicios</a><a href="/informe/">Informe de muestra</a><a href="/tarifas/">Tarifas</a><a href="/metodologia/">Metodología</a></div>
-    <div><h4>Recursos</h4><a href="/analisis/">Análisis</a><a href="/analisis/como-leer-un-percentil/">Cómo leer un percentil</a><a href="/analisis/que-mira-un-director-deportivo/">Qué mira un director deportivo</a></div>
-    <div><h4>Contacto</h4><a href="mailto:contacto@ninetyanalytics.com">contacto@ninetyanalytics.com</a><a href="/#contacto">Solicitar informe</a></div>
+    <div><h4>Servicios</h4><a href="/servicios/informe-de-jugador/">Informe de jugador</a><a href="/servicios/scouting/">Scouting para agencias</a><a href="/servicios/dossier-para-jugadores/">Dossier para jugadores</a><a href="/servicios/analisis-para-clubes/">Análisis para clubes</a></div>
+    <div><h4>Recursos</h4><a href="/informe/">Informe de muestra</a><a href="/metodologia/">Metodología</a><a href="/analisis/">Análisis</a><a href="/tarifas/">Tarifas</a></div>
+    <div><h4>Contacto</h4><a href="mailto:contacto@ninetyanalytics.com">contacto@ninetyanalytics.com</a><a href="/#contacto">Solicitar propuesta</a></div>
   </div>
   <div class="legal">
     <span>© <span id="yr">2026</span> Ninety Analytics · <a href="/privacidad/">Privacidad y aviso legal</a></span>
