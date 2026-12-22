@@ -8,7 +8,7 @@
     var v=function(i){return (document.getElementById(i).value||'').trim()};
     var body='Nombre: '+v('name')+'\nAgencia: '+v('agency')+'\nEmail: '+v('email')+'\nTeléfono: '+v('phone')+
       '\nJugador: '+v('player')+'\nPosición: '+v('pos')+'\nLiga: '+v('league')+'\n\n'+v('goal');
-    location.href='mailto:ninetyanalytics.football@gmail.com?subject='+
+    location.href='mailto:contacto@ninetyanalytics.com?subject='+
       encodeURIComponent('Solicitud de informe · '+(v('agency')||v('name')))+'&body='+encodeURIComponent(body);
     document.getElementById('sent').style.display='block';
   })}
